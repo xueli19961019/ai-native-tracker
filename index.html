@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Native Index — 全球AI原生企业追踪器 v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f5f7fb;--white:#fff;--blue:#2563eb;--purple:#7c3aed;--green:#10b981;--orange:#f59e0b;--red:#ef4444;--pink:#ec4899;--teal:#14b8a6;--g50:#f9fafb;--g100:#f3f4f6;--g200:#e5e7eb;--g300:#d1d5db;--g400:#9ca3af;--g500:#6b7280;--g600:#4b5563;--g700:#374151;--g800:#1f2937;--g900:#111827;--sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);--shm:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -2px rgba(0,0,0,.05);--shl:0 10px 15px -3px rgba(0,0,0,.08),0 4px 6px -4px rgba(0,0,0,.04);--shx:0 20px 25px -5px rgba(0,0,0,.08),0 8px 10px -6px rgba(0,0,0,.04);--r:12px;--rs:8px;--rx:6px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Noto Sans SC','Inter',system-ui,sans-serif;background:var(--bg);color:var(--g800);line-height:1.6;-webkit-font-smoothing:antialiased}
+.num{font-family:'Inter','Noto Sans SC',sans-serif}
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--g200);height:64px;display:flex;align-items:center;padding:0 32px;transition:box-shadow .3s}
+.nav.scrolled{box-shadow:var(--shm)}
+.nav-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--g900);letter-spacing:-.02em;white-space:nowrap}
+.nav-logo .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block;margin-right:2px}
+.nav-links{display:flex;gap:4px;margin-left:40px;flex:1}
+.nav-links a{padding:8px 12px;border-radius:var(--rs);color:var(--g600);text-decoration:none;font-size:13px;font-weight:500;transition:all .2s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--blue);background:rgba(37,99,235,.06)}
+.nav-status{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--green);white-space:nowrap}
+.nav-status .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+section{padding:80px 32px;max-width:1400px;margin:0 auto}
+.slabel{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.slabel::before{content:'';width:20px;height:2px;background:var(--blue);border-radius:1px}
+.stitle{font-size:32px;font-weight:800;color:var(--g900);letter-spacing:-.03em;margin-bottom:8px}
+.ssub{font-size:16px;color:var(--g500);max-width:600px;margin-bottom:40px}
+.hero{padding-top:120px;padding-bottom:40px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,.04),rgba(124,58,237,.04),rgba(16,185,129,.03));pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:20px;background:rgba(37,99,235,.08);color:var(--blue);font-size:13px;font-weight:600;margin-bottom:24px}
+.hero-badge .ps{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2s infinite}
+.hero h1{font-size:48px;font-weight:900;letter-spacing:-.04em;color:var(--g900);margin-bottom:16px;line-height:1.15}
+.hero h1 span{background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:18px;color:var(--g500);max-width:700px;margin:0 auto}
+.intro-section{padding-top:20px;padding-bottom:40px}
+.intro-card{background:var(--white);border-radius:var(--r);padding:32px 40px;box-shadow:var(--sh);border-left:4px solid var(--blue)}
+.intro-card h3{font-size:18px;font-weight:700;color:var(--g900);margin-bottom:12px}
+.intro-card p{font-size:14px;color:var(--g600);line-height:1.8}
+.intro-card p strong{color:var(--g800)}
+.intro-card .intro-src{margin-top:12px;font-size:12px;color:var(--g400);font-style:italic}
+.trends-section{padding-top:20px;padding-bottom:60px}
+.trend-tabs{display:flex;gap:6px;margin-bottom:20px;background:var(--g100);border-radius:var(--rs);padding:4px;width:fit-content}
+.trend-tab{padding:8px 20px;border-radius:var(--rx);border:none;background:transparent;cursor:pointer;font-size:14px;font-weight:600;color:var(--g500);transition:all .2s;font-family:inherit}
+.trend-tab:hover{color:var(--g700)}
+.trend-tab.active{background:var(--white);color:var(--blue);box-shadow:var(--sh)}
+.trend-panel{display:none;background:var(--white);border-radius:var(--r);padding:28px 32px;box-shadow:var(--sh);max-height:480px;overflow:hidden}
+.trend-panel.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.trend-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.trend-metric{text-align:center;padding:12px 8px;background:var(--g50);border-radius:var(--rs)}
+.trend-metric .tv{font-size:28px;font-weight:800;font-family:'Inter',sans-serif;letter-spacing:-.02em}
+.trend-metric .tv.blue{color:var(--blue)}.trend-metric .tv.purple{color:var(--purple)}.trend-metric .tv.green{color:var(--green)}.trend-metric .tv.orange{color:var(--orange)}
+.trend-metric .tl{font-size:12px;color:var(--g500);margin-top:2px;font-weight:500}
+.trend-chart{height:200px;position:relative}
+.trend-src{font-size:11px;color:var(--g400);text-align:right;margin-top:8px}
+.feed-cats{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.feed-cat{padding:6px 16px;border-radius:20px;border:1.5px solid var(--g200);background:var(--white);cursor:pointer;font-size:13px;font-weight:500;color:var(--g600);transition:all .2s;font-family:inherit}
+.feed-cat:hover{border-color:var(--blue);color:var(--blue)}
+.feed-cat.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.fc{background:var(--white);border-radius:var(--r);padding:20px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.fc:hover{transform:translateY(-2px);box-shadow:var(--shm)}
+.ft{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.05em;margin-bottom:10px}
+.ft.REV{background:rgba(245,158,11,.1);color:var(--orange)}.ft.FND{background:rgba(20,184,166,.1);color:var(--teal)}.ft.RPT{background:rgba(124,58,237,.1);color:var(--purple)}.ft.PRD{background:rgba(37,99,235,.1);color:var(--blue)}
+.fti{font-size:15px;font-weight:700;color:var(--g900);margin-bottom:6px;line-height:1.4}
+.fde{font-size:13px;color:var(--g500);line-height:1.5}
+.fda{font-size:11px;color:var(--g400);margin-top:8px}
+.idx-tabs{display:flex;gap:0;margin-bottom:20px;border-bottom:2px solid var(--g200)}
+.idx-tab{padding:12px 24px;border:none;background:transparent;cursor:pointer;font-size:14px;font-weight:600;color:var(--g500);transition:all .2s;font-family:inherit;position:relative;border-bottom:2px solid transparent;margin-bottom:-2px}
+.idx-tab:hover{color:var(--g700)}
+.idx-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.idx-tab .tab-count{font-size:11px;font-weight:700;background:var(--g100);color:var(--g500);padding:1px 6px;border-radius:10px;margin-left:6px}
+.idx-tab.active .tab-count{background:rgba(37,99,235,.1);color:var(--blue)}
+.idx-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.sg{display:flex;gap:6px;align-items:center}
+.sg label{font-size:12px;color:var(--g500);font-weight:600;margin-right:4px}
+.sb{padding:5px 12px;border-radius:var(--rx);border:1px solid var(--g200);background:var(--white);cursor:pointer;font-size:12px;font-weight:500;color:var(--g600);transition:all .2s;font-family:inherit}
+.sb:hover{border-color:var(--blue);color:var(--blue)}
+.sb.active{background:var(--g900);color:#fff;border-color:var(--g900)}
+.sbox{padding:8px 16px;border-radius:20px;border:1.5px solid var(--g200);background:var(--white);font-size:14px;width:260px;outline:none;transition:border-color .2s;font-family:inherit}
+.sbox:focus{border-color:var(--blue)}
+.ccnt{font-size:13px;color:var(--g400);margin-bottom:16px;font-weight:500}
+.sector-hdr{font-size:16px;font-weight:700;color:var(--g800);padding:16px 0 12px;border-bottom:1px solid var(--g200);margin-bottom:16px;margin-top:24px;display:flex;align-items:center;gap:8px}
+.sector-hdr:first-child{margin-top:0}
+.sector-hdr .sh-count{font-size:12px;font-weight:600;color:var(--g400);background:var(--g100);padding:2px 10px;border-radius:10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-bottom:8px}
+.cc{background:var(--white);border-radius:var(--r);padding:20px;box-shadow:var(--sh);cursor:pointer;transition:all .25s;border:1.5px solid transparent;position:relative;overflow:hidden}
+.cc:hover{transform:translateY(-3px);box-shadow:var(--shl);border-color:var(--blue)}
+.cct{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.cav{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;flex-shrink:0;font-family:'Inter',sans-serif}
+.cn{font-size:16px;font-weight:700;color:var(--g900)}
+.cde{font-size:12px;color:var(--g500);line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ctags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.ct{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.ct-s{background:rgba(37,99,235,.08);color:var(--blue)}.ct-c{background:rgba(124,58,237,.08);color:var(--purple)}.ct-b{background:rgba(245,158,11,.08);color:var(--orange)}.ct-r{background:rgba(16,185,129,.08);color:var(--green)}.ct-cn{background:rgba(239,68,68,.08);color:var(--red)}
+.cms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:12px;border-top:1px solid var(--g100)}
+.cmv{font-size:14px;font-weight:700;color:var(--g900);font-family:'Inter',sans-serif;text-align:center}
+.cml{font-size:10px;color:var(--g400);font-weight:500;margin-top:1px;text-align:center}
+.mo{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:40px 20px}
+.mo.open{display:flex}
+.modal{background:var(--white);border-radius:16px;max-width:860px;width:100%;margin:0 auto;box-shadow:var(--shx);animation:mIn .3s ease}
+@keyframes mIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.mhd{padding:28px 32px 20px;display:flex;align-items:flex-start;gap:16px;border-bottom:1px solid var(--g100)}
+.mav{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;color:#fff;flex-shrink:0}
+.mhi{flex:1;min-width:0}.mhi h2{font-size:24px;font-weight:800;color:var(--g900);margin-bottom:2px}.mhi .mdesc{font-size:14px;color:var(--g500)}.mhi .murl{font-size:12px;color:var(--blue);text-decoration:none;font-weight:500}.mhi .murl:hover{text-decoration:underline}
+.mcl{width:36px;height:36px;border-radius:10px;border:none;background:var(--g100);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--g500);transition:all .2s;flex-shrink:0}
+.mcl:hover{background:var(--g200);color:var(--g800)}
+.mbd{padding:24px 32px 32px}
+.msts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.mst{background:var(--g50);border-radius:var(--rs);padding:14px;text-align:center}
+.msv{font-size:20px;font-weight:800;color:var(--g900);font-family:'Inter',sans-serif}
+.msl{font-size:11px;color:var(--g400);font-weight:600;margin-top:2px}
+.mtags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.msec{margin-bottom:24px}
+.msec h3{font-size:14px;font-weight:700;color:var(--g700);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.msec h3::before{content:'';width:3px;height:14px;border-radius:2px;background:var(--blue)}
+.mchw{height:220px;position:relative}
+.mhl{list-style:none;padding:0}.mhl li{padding:6px 0;font-size:13px;color:var(--g600);display:flex;align-items:flex-start;gap:8px;line-height:1.5}.mhl li::before{content:'\2192';color:var(--blue);font-weight:700;flex-shrink:0}
+.mfo{font-size:13px;color:var(--g500);padding:12px;background:var(--g50);border-radius:var(--rs);line-height:1.5}.mfo strong{color:var(--g700)}
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mod-item{background:var(--g50);border-radius:var(--rx);padding:10px 12px;border-left:3px solid var(--blue)}
+.mod-item .mi-name{font-size:13px;font-weight:700;color:var(--g800)}
+.mod-item .mi-meta{font-size:11px;color:var(--g400);margin-top:2px}
+.mod-item .mi-type{display:inline-block;font-size:10px;font-weight:600;padding:1px 6px;border-radius:3px;background:rgba(37,99,235,.08);color:var(--blue);margin-top:4px}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.prod-item{background:var(--g50);border-radius:var(--rx);padding:10px 12px}
+.prod-item .pi-name{font-size:13px;font-weight:600;color:var(--g800)}
+.prod-item .pi-users{font-size:11px;color:var(--g400)}
+.prod-item .pi-type{font-size:10px;font-weight:600;color:var(--blue)}
+.rank-list{display:flex;flex-direction:column;gap:6px}
+.rank-item{display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--g50);border-radius:var(--rx)}
+.rank-item .ri-bench{font-size:12px;color:var(--g500);flex:1}
+.rank-item .ri-rank{font-size:13px;font-weight:700;color:var(--blue);font-family:'Inter',sans-serif}
+.tl-list{position:relative;padding-left:20px;border-left:2px solid var(--g200)}
+.tl-item{position:relative;padding:6px 0 6px 16px;font-size:13px;color:var(--g600);line-height:1.5}
+.tl-item::before{content:'';position:absolute;left:-25px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid var(--white)}
+.rev-split{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.rev-box{background:var(--g50);border-radius:var(--rx);padding:12px;text-align:center}
+.rev-box .rb-label{font-size:11px;color:var(--g400);font-weight:600;margin-bottom:4px}
+.rev-box .rb-val{font-size:18px;font-weight:800;color:var(--g900);font-family:'Inter',sans-serif}
+.rev-note{font-size:12px;color:var(--g400);margin-top:8px;padding:8px 12px;background:var(--g50);border-radius:var(--rx);font-style:italic}
+.igrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.ic{background:var(--white);border-radius:var(--r);padding:24px;box-shadow:var(--sh);border-top:3px solid var(--blue)}.ic:nth-child(2){border-top-color:var(--purple)}.ic:nth-child(3){border-top-color:var(--orange)}.ic:nth-child(4){border-top-color:var(--green)}
+.ic h3{font-size:16px;font-weight:700;color:var(--g900);margin-bottom:16px}
+.ich{height:260px;position:relative}
+.oh{background:linear-gradient(135deg,rgba(16,185,129,.06),rgba(37,99,235,.04));border-radius:var(--r);padding:40px;margin-bottom:32px;text-align:center}
+.oh h2{font-size:28px;font-weight:800;color:var(--g900);margin-bottom:8px}
+.oh p{font-size:15px;color:var(--g500);max-width:600px;margin:0 auto}
+.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:32px}
+.oc{background:var(--white);border-radius:var(--r);padding:20px;box-shadow:var(--sh);border-left:3px solid var(--green);cursor:pointer;transition:all .2s}
+.oc:hover{transform:translateY(-2px);box-shadow:var(--shm)}
+.oct{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.oc h4{font-size:15px;font-weight:700;color:var(--g900)}
+.oce{font-size:14px;font-weight:800;color:var(--green);font-family:'Inter',sans-serif}
+.oc p{font-size:12px;color:var(--g500)}.ocm{font-size:11px;color:var(--g400);margin-top:6px}
+.oin{background:var(--white);border-radius:var(--r);padding:32px;box-shadow:var(--sh);margin-bottom:32px}.oin p{font-size:14px;color:var(--g600);line-height:1.7}
+.ocw{background:var(--white);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}.ocw h3{font-size:16px;font-weight:700;color:var(--g900);margin-bottom:16px}
+.ochh{height:360px;position:relative}
+.ccols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
+.ccard{background:var(--white);border-radius:var(--r);padding:28px;box-shadow:var(--sh);text-align:center}
+.ccard.us{border-top:4px solid var(--blue)}.ccard.cn{border-top:4px solid var(--red)}
+.ccard h3{font-size:20px;font-weight:800;margin-bottom:16px}.ccard.us h3{color:var(--blue)}.ccard.cn h3{color:var(--red)}
+.cstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.csv{font-size:24px;font-weight:800;font-family:'Inter',sans-serif;color:var(--g900)}
+.csl{font-size:12px;color:var(--g400);font-weight:500}
+.ccw{background:var(--white);border-radius:var(--r);padding:24px;box-shadow:var(--sh);margin-bottom:32px}.ccw h3{font-size:16px;font-weight:700;color:var(--g900);margin-bottom:16px}
+.cch{height:320px;position:relative}
+.cnc{margin-top:32px}.cnc h3{font-size:18px;font-weight:700;color:var(--g900);margin-bottom:16px}
+.cng{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.cni{display:flex;align-items:center;gap:12px;background:var(--white);border-radius:var(--rs);padding:14px;box-shadow:var(--sh);cursor:pointer;transition:all .2s}
+.cni:hover{box-shadow:var(--shm);transform:translateY(-1px)}
+.cnia{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;flex-shrink:0}
+.cnii h4{font-size:14px;font-weight:600;color:var(--g900)}.cnii p{font-size:11px;color:var(--g400)}
+.cins{background:linear-gradient(135deg,rgba(37,99,235,.04),rgba(239,68,68,.04));border-radius:var(--r);padding:28px;margin-top:32px}
+.cins h3{font-size:16px;font-weight:700;color:var(--g900);margin-bottom:12px}.cins p{font-size:14px;color:var(--g600);line-height:1.7}
+.arch{background:var(--white);border-radius:var(--r);padding:32px;box-shadow:var(--sh);margin-bottom:24px}.arch h3{font-size:16px;font-weight:700;color:var(--g900);margin-bottom:20px}
+.alys{display:flex;flex-direction:column;gap:16px}
+.aly{border:2px dashed var(--g200);border-radius:var(--r);padding:20px;position:relative}
+.alyl{position:absolute;top:-10px;left:20px;background:var(--white);padding:0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.aly.l1 .alyl{color:var(--blue)}.aly.l2 .alyl{color:var(--purple)}.aly.l3 .alyl{color:var(--green)}
+.alis{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ali{padding:6px 14px;border-radius:var(--rx);background:var(--g50);font-size:13px;color:var(--g600);font-weight:500;display:flex;align-items:center;gap:6px}
+.sd{width:6px;height:6px;border-radius:50%}.sd.on{background:var(--green)}.sd.pn{background:var(--orange)}
+.dacts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.dbtn{padding:10px 24px;border-radius:var(--rs);border:none;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit}
+.dbtn.pri{background:var(--blue);color:#fff}.dbtn.pri:hover{background:#1d4ed8}
+.dbtn.sec{background:var(--g100);color:var(--g700)}.dbtn.sec:hover{background:var(--g200)}
+.footer{text-align:center;padding:40px 32px;border-top:1px solid var(--g200);font-size:13px;color:var(--g400)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:1024px){.igrid,.ccols{grid-template-columns:1fr}.msts{grid-template-columns:repeat(2,1fr)}.trend-metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){section{padding:60px 16px}.nav{padding:0 16px}.nav-links{display:none}.hero h1{font-size:28px}.cgrid{grid-template-columns:1fr}.sbox{width:100%}.mhd,.mbd{padding:20px}.trend-tabs{flex-wrap:wrap}.idx-tabs{overflow-x:auto}.idx-tab{padding:10px 16px;font-size:13px}.fgrid{grid-template-columns:1fr}.rev-split{grid-template-columns:1fr}}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--g300);border-radius:3px}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="mainNav"><div class="nav-logo"><span class="dot"></span>AI Native Index</div><div class="nav-links"><a href="#hero" class="active">总览</a><a href="#trends">宏观趋势</a><a href="#insights">产业洞察</a><a href="#feed">实时动态</a><a href="#index">企业总表</a><a href="#opc">一人公司</a><a href="#compare">中美对比</a><a href="#datasource">数据源</a></div><div class="nav-status"><span class="pulse"></span>CRAWLER ACTIVE</div></nav>
+
+<section class="hero" id="hero">
+<div class="hero-badge"><span class="ps"></span>数据持续更新中 · 2026-03-09</div>
+<h1>追踪全球<span>AI原生企业</span>的崛起与演化</h1>
+<p class="hero-sub">覆盖125+家企业，横跨模型层、基础设施层、应用层三大价值链，基于多源数据实时追踪AI原生企业的发展与演化</p>
+</section>
+
+<section class="intro-section" id="about">
+<div class="intro-card reveal">
+<h3>关于AI原生企业</h3>
+<p><strong>AI原生企业</strong>是基于大模型孕育成长的新物种，2025年迎来群体性爆发。这些企业已对传统软件企业的主导地位形成有力挑战——<strong>63%的AI原生企业市场份额已超过传统企业</strong>同类产品。从Cursor的$20亿ARR到Midjourney的零融资$5亿收入，AI原生企业正以前所未有的速度重塑科技产业格局。本追踪器采用「<strong>价值链位置 × 商业模式</strong>」双轴分类体系，系统追踪全球125+家AI原生企业在模型层(L1)、基础设施层(L2)和应用层(L3)的发展动态。</p>
+<div class="intro-src">数据来源：基于云谷科技观察第89期、AI 100 (2025)、CB Insights、Menlo Ventures等多源数据</div>
+</div>
+</section>
+
+<section class="trends-section" id="trends">
+<div class="slabel">MACRO TRENDS</div>
+<div class="stitle reveal">宏观趋势</div>
+<div class="ssub reveal">全球AI产业关键指标一览</div>
+<div class="trend-tabs reveal">
+<button class="trend-tab active" onclick="switchTrend('count',this)">数量</button>
+<button class="trend-tab" onclick="switchTrend('funding',this)">融资</button>
+<button class="trend-tab" onclick="switchTrend('revenue',this)">收入</button>
+<button class="trend-tab" onclick="switchTrend('users',this)">用户</button>
+</div>
+<div class="trend-panel active reveal" id="tp-count">
+<div class="trend-metrics"><div class="trend-metric"><div class="tv blue num">360+</div><div class="tl">AI独角兽 (2025)</div></div><div class="trend-metric"><div class="tv purple num">61%</div><div class="tl">新增独角兽中AI占比</div></div><div class="trend-metric"><div class="tv green num">125+</div><div class="tl">本追踪器覆盖企业</div></div></div>
+<div class="trend-chart"><canvas id="trendChartCount"></canvas></div>
+<div class="trend-src">Source: CB Insights State of AI 2025, Menlo Ventures</div>
+</div>
+<div class="trend-panel" id="tp-funding">
+<div class="trend-metrics"><div class="trend-metric"><div class="tv purple num">$2258亿</div><div class="tl">全球AI投资 (同比翻倍)</div></div><div class="trend-metric"><div class="tv blue num">$4480万</div><div class="tl">平均交易规模 (↑82%)</div></div><div class="trend-metric"><div class="tv orange num">M&A潮</div><div class="tl">大厂并购加速</div></div></div>
+<div class="trend-chart"><canvas id="trendChartFunding"></canvas></div>
+<div class="trend-src">Source: CB Insights, The Information, Xsignal</div>
+</div>
+<div class="trend-panel" id="tp-revenue">
+<div class="trend-metrics"><div class="trend-metric"><div class="tv green num">$300亿</div><div class="tl">头部AI企业合计收入 (250%↑)</div></div><div class="trend-metric"><div class="tv blue num">10+</div><div class="tl">$1B+ ARR公司数</div></div><div class="trend-metric"><div class="tv purple num">50+</div><div class="tl">$100M+ ARR公司数</div></div></div>
+<div class="trend-chart"><canvas id="trendChartRevenue"></canvas></div>
+<div class="trend-src">Source: Menlo Ventures, Sacra Research, The Information</div>
+</div>
+<div class="trend-panel" id="tp-users">
+<div class="trend-metrics"><div class="trend-metric"><div class="tv orange num">15亿</div><div class="tl">全球AI月活用户</div></div><div class="trend-metric"><div class="tv green num">80%</div><div class="tl">头部产品年增长率</div></div><div class="trend-metric"><div class="tv blue num">60%+</div><div class="tl">月留存率 (优秀产品)</div></div></div>
+<div class="trend-chart"><canvas id="trendChartUsers"></canvas></div>
+<div class="trend-src">Source: Xsignal, Menlo Ventures, CB Insights</div>
+</div>
+</section>
+
+<section id="insights">
+<div class="slabel">INDUSTRY INSIGHTS</div>
+<div class="stitle reveal">产业洞察</div>
+<div class="ssub reveal">基于125+家企业数据的深度分析</div>
+<div class="igrid reveal">
+<div class="ic"><h3>价值链利润分布</h3><div class="ich"><canvas id="chartChainRev"></canvas></div></div>
+<div class="ic"><h3>商业模式效率对比</h3><div class="ich"><canvas id="chartBizEff"></canvas></div></div>
+<div class="ic"><h3>赛道融资热度</h3><div class="ich"><canvas id="chartSectorFund"></canvas></div></div>
+<div class="ic"><h3>GTM模式分布</h3><div class="ich"><canvas id="chartGTM"></canvas></div></div>
+</div>
+</section>
+
+<section id="feed">
+<div class="slabel">LIVE FEED</div>
+<div class="stitle reveal">实时动态</div>
+<div class="ssub reveal">最新一周AI产业资讯 (2026-03-01 ~ 2026-03-09)</div>
+<div class="feed-cats reveal">
+<button class="feed-cat active" onclick="filterFeed('all',this)">全部</button>
+<button class="feed-cat" onclick="filterFeed('revenue',this)">收入动态</button>
+<button class="feed-cat" onclick="filterFeed('funding',this)">融资动态</button>
+<button class="feed-cat" onclick="filterFeed('report',this)">深度报告</button>
+<button class="feed-cat" onclick="filterFeed('founder',this)">创始人/产品</button>
+</div>
+<div class="fgrid reveal" id="feedGrid"></div>
+</section>
+
+<section id="index">
+<div class="slabel">COMPANY INDEX</div>
+<div class="stitle reveal">企业总表</div>
+<div class="ssub reveal">交互式筛选与排序，探索全球AI原生企业</div>
+<div class="idx-tabs reveal" id="idxTabs">
+<button class="idx-tab active" onclick="setIdxTab('all',this)">全部<span class="tab-count" id="tcAll"></span></button>
+<button class="idx-tab" onclick="setIdxTab('L1',this)">模型层 L1<span class="tab-count" id="tcL1"></span></button>
+<button class="idx-tab" onclick="setIdxTab('L2',this)">基础设施层 L2<span class="tab-count" id="tcL2"></span></button>
+<button class="idx-tab" onclick="setIdxTab('L3',this)">应用层 L3<span class="tab-count" id="tcL3"></span></button>
+</div>
+<div class="idx-bar reveal">
+<div class="sg"><label>排序：</label><button class="sb active" onclick="setSort('arr',this)">ARR</button><button class="sb" onclick="setSort('valuation',this)">估值</button><button class="sb" onclick="setSort('efficiency',this)">人效</button><button class="sb" onclick="setSort('growth',this)">增长</button></div>
+<input type="text" class="sbox" placeholder="搜索企业名称..." id="searchBox" oninput="applyFilters()">
+</div>
+<div class="ccnt" id="companyCount"></div>
+<div id="companyGrid"></div>
+</section>
+
+<div class="mo" id="modalOverlay" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalContent"></div></div>
+
+<section id="opc">
+<div class="slabel">ONE-PERSON COMPANY</div>
+<div class="stitle reveal">一人公司 & 精益团队</div>
+<div class="ssub reveal">AI原生时代最激动人心的组织范式革命</div>
+<div class="oh reveal"><h2>精益创业新纪元</h2><p>从Midjourney的40人团队创造$500M收入，到Arcads的5人团队$5M ARR，AI正在重新定义企业规模与效率的关系</p></div>
+<div class="og reveal" id="opcGrid"></div>
+<div class="oin reveal"><p><strong>关键洞察：</strong>精益型公司的平均人效是标准公司的 <strong>3-10倍</strong>。Midjourney以40人团队实现了人均$12.5M的年收入，这一数字超过了绝大多数科技巨头。AI不仅是产品，更是组织架构革命的催化剂。</p></div>
+<div class="ocw reveal"><h3>人均产出排行（Revenue per Employee）</h3><div class="ochh"><canvas id="chartOpcEff"></canvas></div></div>
+</section>
+
+<section id="compare">
+<div class="slabel">CHINA vs US</div>
+<div class="stitle reveal">中美对比</div>
+<div class="ssub reveal">两大AI超级大国的AI原生企业格局对比</div>
+<div class="ccols reveal" id="compareCols"></div>
+<div class="ccw reveal"><h3>赛道分布对比</h3><div class="cch"><canvas id="chartCompare"></canvas></div></div>
+<div class="cnc reveal"><h3>中国AI原生企业一览</h3><div class="cng" id="cnGrid"></div></div>
+<div class="cins reveal"><h3>中美差异与机遇</h3><p>美国在基础模型层(L1)和SaaS应用层(L3)具有绝对领先优势。中国AI原生企业展现独特优势：<br><br><strong>1. 应用创新速度：</strong>Manus在9个月内达到$1亿ARR。<br><strong>2. 出海策略：</strong>HeyGen、Genspark、PixVerse等华人团队在全球市场表现突出。<br><strong>3. 教育赛道：</strong>爱学App两年半成为独角兽。<br><strong>4. 硬件+AI：</strong>PLAUD预计年收$2.5亿。<br><strong>5. 开源策略：</strong>DeepSeek以极低成本训练出世界级模型。</p></div>
+</section>
+
+<section id="datasource">
+<div class="slabel">DATA SOURCE</div>
+<div class="stitle reveal">数据源与架构</div>
+<div class="ssub reveal">三层架构 · 多源爬取 · 自动核验</div>
+<div class="arch reveal"><h3>系统架构</h3><div class="alys">
+<div class="aly l1"><span class="alyl">Frontend</span><div class="alis"><div class="ali"><span class="sd on"></span>交互式仪表盘</div><div class="ali"><span class="sd on"></span>企业卡片索引</div><div class="ali"><span class="sd on"></span>Chart.js可视化</div></div></div>
+<div class="aly l2"><span class="alyl">Backend API</span><div class="alis"><div class="ali"><span class="sd on"></span>JSON REST API</div><div class="ali"><span class="sd pn"></span>WebSocket推送</div><div class="ali"><span class="sd pn"></span>自定义看板</div></div></div>
+<div class="aly l3"><span class="alyl">Crawler</span><div class="alis"><div class="ali"><span class="sd on"></span>AI 100 Grid View</div><div class="ali"><span class="sd on"></span>中国AI原生公司盘点</div><div class="ali"><span class="sd on"></span>云谷科技观察第89期</div><div class="ali"><span class="sd on"></span>Menlo Ventures</div><div class="ali"><span class="sd on"></span>Sacra Research</div><div class="ali"><span class="sd pn"></span>Crunchbase API</div></div></div>
+</div>
+<div class="dacts"><button class="dbtn pri" onclick="alert('爬虫已启动！')">接入爬虫</button><button class="dbtn sec" onclick="alert('手动修正模式')">手动修正</button></div>
+</div>
+</section>
+
+<div class="footer">AI Native Index v3 · 全球AI原生企业追踪器 · 数据来源：AI 100, 云谷科技观察第89期, CB Insights, Menlo Ventures<br>Last updated: 2026-03-09 · © 2026 AI Native Index</div>
+<script>
+const DB={meta:{version:"3.0.0",lastUpdated:"2026-03-09",totalCompanies:125},
+taxonomy:{valueChain:{L1:{id:"L1",label:"模型层",color:"#7c3aed"},L2:{id:"L2",label:"基础设施层",color:"#2563eb"},L3:{id:"L3",label:"应用层",color:"#10b981"}},bizModel:{M1:{id:"M1",label:"平台型"},M2:{id:"M2",label:"垂直型"},M3:{id:"M3",label:"工作流型"},M4:{id:"M4",label:"精益型"}}},
+companies: [
+    // ==================== L1 模型层 ====================
+    {id:"openai",name:"OpenAI",url:"https://openai.com",domain:"Foundation Model",desc:"GPT系列大模型，ChatGPT",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2015,
+     chain:"L1",biz:"M1",sector:"Foundation Model",gtm:"PLG",autonomy:"自主型",orgType:"标准",dualHabitat:true,dualNote:"消费(ChatGPT)+企业(API/Enterprise)",
+     arr:13000,arrUnit:"$M",arrDate:"2026-02",valuation:340000,valUnit:"$M",valDate:"2025-10",team:3500,
+     arrHistory:[{d:"2023-12",v:1600},{d:"2024-06",v:3400},{d:"2024-12",v:5000},{d:"2025-06",v:8500},{d:"2026-02",v:13000}],
+     valHistory:[{d:"2023-01",v:29000},{d:"2024-02",v:80000},{d:"2024-10",v:157000},{d:"2025-10",v:340000}],
+     founders:"Sam Altman (CEO), Greg Brockman (President)",founderCount:2,highlights:["ChatGPT月活超3亿","GPT-4o多模态突破","企业版客户超100万"],isChinese:false,isOPC:false,
+     models:[{name:'GPT-4o',date:'2024-05',type:'多模态'},{name:'GPT-4o mini',date:'2024-07',type:'推理'},{name:'o1',date:'2024-09',type:'推理'},{name:'o3-mini',date:'2025-01',type:'推理'},{name:'GPT-4.5',date:'2025-02',type:'语言'}],
+     products:[{name:'ChatGPT',users:'3亿+ MAU',type:'C端'},{name:'API Platform',users:'100万+开发者',type:'B端'},{name:'ChatGPT Enterprise',users:'100万+企业用户',type:'B端'}],
+     rankings:[{benchmark:'LMSYS Arena',rank:'#1-2 (GPT-4o/o1)'},{benchmark:'HumanEval',rank:'#1 (92.1%)'},{benchmark:'MMLU',rank:'#1 (90.1%)'}],
+     keyEvents:['2022-11 ChatGPT发布，2个月破亿用户','2023-03 GPT-4发布，多模态能力','2024-05 GPT-4o发布，免费多模态','2024-09 o1推理模型发布','2025-02 GPT-4.5发布','2025-10 融资完成，估值$3400亿'],
+     revenue:{c端:'~60%',b端:'~40%',注:'API收入占比持续提升'}},
+
+    {id:"anthropic",name:"Anthropic",url:"https://anthropic.com",domain:"Foundation Model",desc:"Claude系列大模型",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2021,
+     chain:"L1",biz:"M1",sector:"Foundation Model",gtm:"PLG",autonomy:"自主型",orgType:"标准",dualHabitat:true,dualNote:"消费(Claude.ai)+企业(API)+编程(Claude Code)",
+     arr:4600,arrUnit:"$M",arrDate:"2025-12",valuation:61500,valUnit:"$M",valDate:"2025-03",team:1000,
+     arrHistory:[{d:"2024-01",v:200},{d:"2024-06",v:600},{d:"2024-12",v:1200},{d:"2025-06",v:2600},{d:"2025-12",v:4600}],
+     valHistory:[{d:"2023-05",v:4100},{d:"2024-03",v:18400},{d:"2025-01",v:60000},{d:"2025-03",v:61500}],
+     founders:"Dario Amodei (CEO), Daniela Amodei (President)",founderCount:2,highlights:["Claude 3.7 Sonnet引爆AI Coding","ARR年增280%","企业客户快速增长"],isChinese:false,isOPC:false,
+     models:[{name:'Claude 3 Opus',date:'2024-03',type:'旗舰'},{name:'Claude 3.5 Sonnet',date:'2024-06',type:'平衡'},{name:'Claude 3.5 Haiku',date:'2024-10',type:'轻量'},{name:'Claude 3.7 Sonnet',date:'2025-02',type:'推理+编码'}],
+     products:[{name:'Claude.ai',users:'千万级MAU',type:'C端'},{name:'Claude API',users:'大量开发者',type:'B端'},{name:'Claude Code',users:'快速增长',type:'B端'}],
+     rankings:[{benchmark:'LMSYS Arena',rank:'#1-3 (3.7 Sonnet)'},{benchmark:'SWE-bench',rank:'#1 (编码)'},{benchmark:'GPQA',rank:'Top 3'}],
+     keyEvents:['2024-03 Claude 3系列发布','2024-06 Claude 3.5 Sonnet引爆市场','2025-02 Claude 3.7 Sonnet引爆AI Coding','2025-03 估值$615亿'],
+     revenue:{c端:'~30%',b端:'~70%',注:'企业API和编码使用增长迅猛'}},
+
+    {id:"deepseek",name:"DeepSeek",url:"https://deepseek.com",domain:"Foundation Model",desc:"中国领先的开源大模型公司",loc:"Hangzhou",region:"China",country:"CN",founded:2023,
+     chain:"L1",biz:"M1",sector:"Foundation Model",gtm:"CLG",autonomy:"自主型",orgType:"精益",dualHabitat:true,dualNote:"开源模型+消费Chat+API",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:200,
+     arrHistory:[],valHistory:[],
+     founders:"梁文锋 (CEO)",founderCount:1,highlights:["DeepSeek-V3/R1开源震动全球","训练成本极低","中国AI标杆"],isChinese:true,isOPC:false,
+     models:[{name:'DeepSeek-V2',date:'2024-05',type:'MoE'},{name:'DeepSeek-V3',date:'2024-12',type:'MoE'},{name:'DeepSeek-R1',date:'2025-01',type:'推理'}],
+     products:[{name:'DeepSeek Chat',users:'千万级',type:'C端'},{name:'DeepSeek API',users:'大量开发者',type:'B端'}],
+     rankings:[{benchmark:'LMSYS Arena',rank:'Top 5 (R1)'},{benchmark:'MATH-500',rank:'#1 (R1 97.3%)'},{benchmark:'训练成本',rank:'极低（$5.6M训练V3）'}],
+     keyEvents:['2024-05 DeepSeek-V2发布，MoE架构','2024-12 DeepSeek-V3发布，训练成本极低','2025-01 R1发布，开源震动全球'],
+     revenue:{c端:'免费为主',b端:'API按量计费',注:'幻方量化资助，不以盈利为目标'}},
+
+    {id:"mistral",name:"Mistral AI",url:"https://mistral.ai",domain:"Foundation Model",desc:"欧洲领先的大模型公司",loc:"Paris",region:"Europe",country:"FR",founded:2023,
+     chain:"L1",biz:"M1",sector:"Foundation Model",gtm:"PLG",autonomy:"自主型",orgType:"标准",dualHabitat:true,dualNote:"开源+商业API+Le Chat",
+     arr:500,arrUnit:"$M",arrDate:"2025-06",valuation:6200,valUnit:"$M",valDate:"2025-01",team:80,
+     arrHistory:[{d:"2024-06",v:30},{d:"2025-01",v:200},{d:"2025-06",v:500}],valHistory:[{d:"2024-06",v:6000},{d:"2025-01",v:6200}],
+     founders:"Arthur Mensch (CEO), Guillaume Lample, Timothée Lacroix",founderCount:3,highlights:["欧洲AI旗帜","开源+商业双轨","增速极快"],isChinese:false,isOPC:false},
+
+    {id:"xai",name:"xAI",url:"https://x.ai",domain:"Foundation Model",desc:"Elon Musk创立的AI公司，Grok模型",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L1",biz:"M1",sector:"Foundation Model",gtm:"PLG",autonomy:"自主型",orgType:"标准",dualHabitat:true,dualNote:"消费(Grok on X)+企业API",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:50000,valUnit:"$M",valDate:"2025-05",team:200,
+     arrHistory:[],valHistory:[{d:"2024-11",v:50000}],
+     founders:"Elon Musk",founderCount:1,highlights:["Grok集成于X平台","大规模算力集群"],isChinese:false,isOPC:false},
+
+    // ==================== L2 基础设施层 ====================
+    {id:"fireworks",name:"Fireworks AI",url:"https://fireworks.ai",domain:"Developer Tools",desc:"高性能AI推理服务平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"SLG",autonomy:"辅助型",orgType:"标准",
+     arr:130,arrUnit:"$M",arrDate:"2025-06",valuation:552,valUnit:"$M",valDate:"2024-05",team:100,
+     arrHistory:[{d:"2023-12",v:15},{d:"2024-06",v:55},{d:"2024-12",v:100},{d:"2025-06",v:130}],
+     valHistory:[{d:"2024-05",v:552}],
+     founders:"Lin Qiao (CEO, ex-Meta PyTorch)",founderCount:2,highlights:["推理性能业界领先","ARR增长767%","开发者体验优秀"],isChinese:false,isOPC:false},
+
+    {id:"together",name:"Together AI",url:"https://together.ai",domain:"Developer Tools",desc:"GPU云+统一API，200+开源模型训练/微调/服务",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"SLG",autonomy:"辅助型",orgType:"标准",
+     arr:130,arrUnit:"$M",arrDate:"2025-06",valuation:3300,valUnit:"$M",valDate:"2025-02",team:150,
+     arrHistory:[{d:"2022-12",v:1},{d:"2023-12",v:26},{d:"2024-12",v:100},{d:"2025-06",v:130}],
+     valHistory:[{d:"2023-11",v:500},{d:"2024-03",v:1250},{d:"2025-02",v:3300}],
+     founders:"Vipul Ved Prakash (CEO), Ce Zhang (CTO), Percy Liang, Chris Ré",founderCount:4,highlights:["开源模型生态核心","融资$305M","学术+工业结合"],isChinese:false,isOPC:false},
+
+    {id:"pinecone",name:"Pinecone",url:"https://pinecone.io",domain:"Developer Tools",desc:"向量数据库",loc:"NYC",region:"US-NYC",country:"US",founded:2019,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"PLG",autonomy:"辅助型",orgType:"标准",
+     arr:75,arrUnit:"$M",arrDate:"2025-06",valuation:750,valUnit:"$M",valDate:"2024-01",team:200,
+     arrHistory:[{d:"2024-01",v:50},{d:"2025-06",v:75}],valHistory:[{d:"2024-01",v:750}],
+     founders:"Edo Liberty (CEO, ex-AWS/Yahoo Research)",founderCount:1,highlights:["向量数据库品类定义者","开发者生态强"],isChinese:false,isOPC:false},
+
+    {id:"langchain",name:"LangChain",url:"https://langchain.com",domain:"Developer Tools",desc:"AI应用开发框架/LangSmith平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"CLG",autonomy:"辅助型",orgType:"标准",
+     arr:30,arrUnit:"$M",arrDate:"2025-06",valuation:1100,valUnit:"$M",valDate:"2024-05",team:60,
+     arrHistory:[{d:"2024-06",v:16},{d:"2025-06",v:30}],valHistory:[{d:"2024-05",v:1100}],
+     founders:"Harrison Chase (CEO)",founderCount:1,highlights:["AI Agent开发标准框架","社区极强","LangSmith商业化"],isChinese:false,isOPC:false},
+
+    {id:"falai",name:"Fal.ai",url:"https://fal.ai",domain:"Developer Tools",desc:"推理即服务，AI媒体生成基础设施",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2021,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"PLG",autonomy:"辅助型",orgType:"精益",
+     arr:95,arrUnit:"$M",arrDate:"2025-06",valuation:1500,valUnit:"$M",valDate:"2025-08",team:50,
+     arrHistory:[{d:"2024-06",v:25},{d:"2025-06",v:95}],valHistory:[{d:"2025-08",v:1500}],
+     founders:"Kerem Turgutlu",founderCount:1,highlights:["FLUX模型托管领导者","增速280%","精益团队"],isChinese:false,isOPC:false},
+
+    {id:"vapi",name:"Vapi",url:"https://vapi.ai",domain:"Developer Tools",desc:"实时AI语音Agent开发平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"CLG",autonomy:"辅助型",orgType:"标准",
+     arr:20,arrUnit:"$M",arrDate:"2025-06",valuation:130,valUnit:"$M",valDate:"2024-12",team:30,
+     arrHistory:[{d:"2025-06",v:20}],valHistory:[{d:"2024-12",v:130}],
+     founders:"Jordan Dearsley (CEO), Nikhil Gupta (CTO)",founderCount:2,highlights:["语音Agent基础设施","YC W21"],isChinese:false,isOPC:false},
+
+    {id:"openrouter",name:"OpenRouter",url:"https://openrouter.ai",domain:"Developer Tools",desc:"多模型API网关",loc:"NYC",region:"US-NYC",country:"US",founded:2023,
+     chain:"L2",biz:"M4",sector:"Developer Tools",gtm:"PLG",autonomy:"辅助型",orgType:"精益",
+     arr:50,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:10,
+     arrHistory:[{d:"2025-06",v:50}],valHistory:[],
+     founders:"Alex Atallah",founderCount:1,highlights:["模型路由聚合","极高人效","精益运营"],isChinese:false,isOPC:true},
+
+    {id:"weaviate",name:"Weaviate",url:"https://weaviate.io",domain:"Developer Tools",desc:"向量数据库",loc:"Amsterdam",region:"Europe",country:"NL",founded:2019,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"SLG",autonomy:"辅助型",orgType:"标准",
+     arr:12,arrUnit:"$M",arrDate:"2025-06",valuation:200,valUnit:"$M",valDate:"2023-04",team:80,
+     arrHistory:[{d:"2025-06",v:12}],valHistory:[{d:"2023-04",v:200}],
+     founders:"Bob van Luijt (CEO), Etienne Dilocker (CTO)",founderCount:2,highlights:["欧洲向量数据库领导者"],isChinese:false,isOPC:false},
+
+    {id:"llamaindex",name:"LlamaIndex",url:"https://llamaindex.ai",domain:"Developer Tools",desc:"RAG框架",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"CLG",autonomy:"辅助型",orgType:"标准",
+     arr:3,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:30,
+     arrHistory:[],valHistory:[],founders:"Jerry Liu",founderCount:1,highlights:["RAG框架标准"],isChinese:false,isOPC:false},
+
+    {id:"assemblyai",name:"AssemblyAI",url:"https://assemblyai.com",domain:"Voice AI",desc:"语音转文字API",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2017,
+     chain:"L2",biz:"M4",sector:"Voice AI",gtm:"PLG",autonomy:"辅助型",orgType:"精益",
+     arr:10,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:40,
+     arrHistory:[],valHistory:[],founders:"Dylan Fox (CEO)",founderCount:1,highlights:["语音转文字API精品"],isChinese:false,isOPC:false},
+
+    {id:"composio",name:"Composio",url:"https://composio.dev",domain:"Developer Tools",desc:"AI Agent集成工具",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L2",biz:"M3",sector:"Developer Tools",gtm:"CLG",autonomy:"辅助型",orgType:"标准",
+     arr:1,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:20,
+     arrHistory:[],valHistory:[],founders:"Karan Vaidya, Soham Ganatra",founderCount:2,highlights:["Agent工具集成"],isChinese:false,isOPC:false},
+
+    {id:"crewai",name:"Crew AI",url:"https://crewai.com",domain:"Developer Tools",desc:"多Agent编排框架",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L2",biz:"M3",sector:"Developer Tools",gtm:"CLG",autonomy:"辅助型",orgType:"标准",
+     arr:5,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:20,
+     arrHistory:[],valHistory:[],founders:"João Moura",founderCount:1,highlights:["多Agent协作框架"],isChinese:false,isOPC:false},
+
+    {id:"recallai",name:"Recall.ai",url:"https://recall.ai",domain:"Developer Tools",desc:"会议数据API",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L2",biz:"M3",sector:"Developer Tools",gtm:"PLG",autonomy:"辅助型",orgType:"精益",
+     arr:5,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[],valHistory:[],founders:"Amanda Daering",founderCount:1,highlights:["会议Bot基础设施"],isChinese:false,isOPC:false},
+
+    {id:"braintrust",name:"Braintrust",url:"https://braintrust.dev",domain:"Developer Tools",desc:"AI评估平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L2",biz:"M3",sector:"Developer Tools",gtm:"PLG",autonomy:"辅助型",orgType:"标准",
+     arr:1,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[],valHistory:[],founders:"Ankur Goyal",founderCount:1,highlights:["AI评估与可观测"],isChinese:false,isOPC:false},
+
+    {id:"browserbase",name:"Browserbase",url:"https://browserbase.com",domain:"Developer Tools",desc:"云浏览器基础设施",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"PLG",autonomy:"辅助型",orgType:"标准",
+     arr:1,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[],valHistory:[],founders:"Paul Klein",founderCount:1,highlights:["Agent浏览器基础设施"],isChinese:false,isOPC:false},
+
+    {id:"browseruse",name:"Browseruse",url:"https://browser-use.com",domain:"Developer Tools",desc:"浏览器自动化框架",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2024,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"CLG",autonomy:"辅助型",orgType:"精益",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:5,
+     arrHistory:[],valHistory:[],founders:"Max Schmitt",founderCount:1,highlights:["开源浏览器自动化"],isChinese:false,isOPC:true},
+
+    {id:"daytona",name:"Daytona",url:"https://daytona.io",domain:"Developer Tools",desc:"AI开发环境",loc:"NYC",region:"US-NYC",country:"US",founded:2022,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"CLG",autonomy:"辅助型",orgType:"精益",
+     arr:1,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:8,
+     arrHistory:[],valHistory:[],founders:"Ivan Burazin",founderCount:1,highlights:["AI开发环境"],isChinese:false,isOPC:true},
+
+    // ===== L2 中国基础设施 =====
+    {id:"siliconflow",name:"SiliconFlow / 硅基流动",url:"https://siliconflow.cn",domain:"Developer Tools",desc:"一站式大模型API服务平台",loc:"Beijing",region:"China",country:"CN",founded:2023,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"PLG",autonomy:"辅助型",orgType:"标准",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:100,
+     arrHistory:[],valHistory:[],
+     founders:"袁进辉 (CEO, 清华计算机博士)",founderCount:1,highlights:["国产算力DeepSeek部署","700万用户","日均千亿token"],isChinese:true,isOPC:false},
+
+    {id:"dify",name:"Dify",url:"https://dify.ai",domain:"Developer Tools",desc:"开源LLM应用开发平台",loc:"Sunnyvale",region:"US-SF",country:"CN",founded:2023,
+     chain:"L2",biz:"M1",sector:"Developer Tools",gtm:"CLG",autonomy:"辅助型",orgType:"标准",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:180,valUnit:"$M",valDate:"2026-02",team:50,
+     arrHistory:[],valHistory:[{d:"2026-02",v:180}],
+     founders:"张路宇 (CEO), John Wang",founderCount:2,highlights:["开源LLM应用平台","中国创始团队硅谷运营","280+企业客户"],isChinese:true,isOPC:false},
+
+    // ==================== L3 应用层 - M1 平台型 ====================
+    {id:"cursor",name:"Cursor / Anysphere",url:"https://cursor.com",domain:"AI Coding",desc:"AI原生代码编辑器，从辅助到自主编码",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L3",biz:"M1",sector:"AI Coding",gtm:"PLG",autonomy:"自主型",orgType:"标准",dualHabitat:true,dualNote:"消费(个人开发者)+企业(Teams/Enterprise)",
+     arr:2000,arrUnit:"$M",arrDate:"2026-03",valuation:29300,valUnit:"$M",valDate:"2026-03",team:150,
+     arrHistory:[{d:"2025-02",v:100},{d:"2025-04",v:200},{d:"2025-06",v:500},{d:"2025-12",v:1000},{d:"2026-03",v:2000}],
+     valHistory:[{d:"2024-08",v:400},{d:"2024-12",v:2600},{d:"2025-06",v:9900},{d:"2026-03",v:29300}],
+     founders:"Michael Truell (CEO), Sualeh Asif, Arvid Lunnemark, Aman Sanger",founderCount:4,
+     highlights:["SaaS史上最快达$1B ARR","100万+日活开发者","企业客户贡献60%+收入","从Copilot进化为Agent"],isChinese:false,isOPC:false,
+     models:[{name:'自研代码模型',date:'2025-06',type:'代码生成'},{name:'多模型集成',date:'2024-01',type:'GPT-4/Claude/自研'}],
+     products:[{name:'Cursor Editor',users:'100万+日活',type:'C端/B端'},{name:'Cursor Teams',users:'企业客户60%+收入',type:'B端'},{name:'Cursor Business',users:'大企业',type:'B端'}],
+     rankings:[{benchmark:'开发者满意度',rank:'#1 AI IDE'},{benchmark:'ARR增速',rank:'SaaS史上最快'}],
+     keyEvents:['2024-08 估值$4亿','2024-12 估值$26亿','2025-02 ARR破$1亿','2025-06 ARR $5亿,估值$99亿','2025-12 ARR $10亿','2026-03 ARR $20亿,估值$293亿'],
+     revenue:{c端:'~40%',b端:'~60%',注:'企业客户占比持续提升'}},
+
+    {id:"perplexity",name:"Perplexity",url:"https://perplexity.ai",domain:"AI Search",desc:"AI原生搜索引擎",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L3",biz:"M1",sector:"AI Search",gtm:"PLG",autonomy:"协作型",orgType:"标准",dualHabitat:true,dualNote:"消费(搜索)+企业(Enterprise)",
+     arr:150,arrUnit:"$M",arrDate:"2025-08",valuation:20000,valUnit:"$M",valDate:"2025-09",team:200,
+     arrHistory:[{d:"2024-12",v:80},{d:"2025-03",v:100},{d:"2025-08",v:150}],
+     valHistory:[{d:"2024-01",v:520},{d:"2024-12",v:9000},{d:"2025-05",v:14000},{d:"2025-09",v:20000}],
+     founders:"Aravind Srinivas (CEO), Denis Yarats, Johnny Ho, Andy Konwinski",founderCount:4,
+     highlights:["AI搜索品类定义者","2200万月活","从C端扩展到Enterprise","估值$20B"],isChinese:false,isOPC:false},
+
+    {id:"elevenlabs",name:"ElevenLabs",url:"https://elevenlabs.io",domain:"Voice AI",desc:"AI语音合成与克隆平台",loc:"NYC",region:"US-NYC",country:"US",founded:2022,
+     chain:"L3",biz:"M1",sector:"Voice AI",gtm:"PLG",autonomy:"协作型",orgType:"标准",dualHabitat:true,dualNote:"消费(创作者)+企业(配音/翻译)",
+     arr:330,arrUnit:"$M",arrDate:"2025-12",valuation:11000,valUnit:"$M",valDate:"2025-12",team:120,
+     arrHistory:[{d:"2024-06",v:80},{d:"2024-12",v:200},{d:"2025-12",v:330}],
+     valHistory:[{d:"2024-01",v:1100},{d:"2024-12",v:3300},{d:"2025-12",v:11000}],
+     founders:"Piotr Dabkowski (CEO), Mati Staniszewski",founderCount:2,
+     highlights:["语音AI赛道绝对龙头","ARR $3.3亿","估值$110亿","跨消费+企业"],isChinese:false,isOPC:false},
+
+    {id:"midjourney",name:"Midjourney",url:"https://midjourney.com",domain:"Creator AI",desc:"AI图像生成，零融资传奇",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L3",biz:"M4",sector:"Creator AI",gtm:"CLG",autonomy:"协作型",orgType:"精益",
+     arr:500,arrUnit:"$M",arrDate:"2025-02",valuation:null,valUnit:"$M",valDate:null,team:40,
+     arrHistory:[{d:"2023-12",v:300},{d:"2025-02",v:500}],valHistory:[],
+     founders:"David Holz (CEO, ex-Leap Motion)",founderCount:1,
+     highlights:["零融资达$500M收入","40人团队","人效$12.5M/人/年","社区驱动增长"],isChinese:false,isOPC:true},
+
+    {id:"runway",name:"Runway",url:"https://runwayml.com",domain:"Creator AI",desc:"AI视频生成与编辑平台",loc:"NYC",region:"US-NYC",country:"US",founded:2018,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"标准",dualHabitat:true,dualNote:"消费(创作者)+企业(影视/营销)",
+     arr:265,arrUnit:"$M",arrDate:"2025-06",valuation:3000,valUnit:"$M",valDate:"2024-06",team:150,
+     arrHistory:[{d:"2023-12",v:28},{d:"2024-06",v:50},{d:"2025-06",v:265}],valHistory:[{d:"2024-06",v:3000}],
+     founders:"Cristóbal Valenzuela (CEO), Alejandro Matamala, Anastasis Germanidis",founderCount:3,
+     highlights:["Gen-3 Alpha引领视频生成","ARR暴增430%","好莱坞合作"],isChinese:false,isOPC:false},
+
+    {id:"lovable",name:"Lovable",url:"https://lovable.dev",domain:"AI Coding",desc:"AI全栈应用开发，Vibe Coding先驱",loc:"Stockholm",region:"Europe",country:"SE",founded:2023,
+     chain:"L3",biz:"M1",sector:"AI Coding",gtm:"PLG",autonomy:"自主型",orgType:"精益",dualHabitat:true,dualNote:"消费(个人)+企业(团队)",
+     arr:120,arrUnit:"$M",arrDate:"2025-08",valuation:1800,valUnit:"$M",valDate:"2025-08",team:30,
+     arrHistory:[{d:"2025-01",v:0},{d:"2025-04",v:40},{d:"2025-08",v:120}],
+     valHistory:[{d:"2025-02",v:350},{d:"2025-08",v:1800}],
+     founders:"Anton Osika (CEO)",founderCount:1,
+     highlights:["8个月0→$120M ARR","SaaS增速纪录","30人精益团队","Vibe Coding品类开创者"],isChinese:false,isOPC:false},
+
+    {id:"cognition",name:"Cognition Labs",url:"https://cognition.ai",domain:"AI Coding",desc:"Devin - 全球首个AI软件工程师",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M1",sector:"AI Coding",gtm:"PLG",autonomy:"自主型",orgType:"标准",
+     arr:73,arrUnit:"$M",arrDate:"2025-06",valuation:10200,valUnit:"$M",valDate:"2025-06",team:50,
+     arrHistory:[{d:"2024-09",v:1},{d:"2025-06",v:73}],valHistory:[{d:"2024-04",v:2000},{d:"2025-06",v:10200}],
+     founders:"Scott Wu (CEO), Steven Hao, Walden Yan",founderCount:3,
+     highlights:["Devin引爆AI Agent编程","9个月$1M→$73M ARR","估值$102亿"],isChinese:false,isOPC:false},
+
+    {id:"replit",name:"Replit",url:"https://replit.com",domain:"AI Coding",desc:"AI原生在线IDE与应用开发平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2016,
+     chain:"L3",biz:"M1",sector:"AI Coding",gtm:"PLG",autonomy:"协作型",orgType:"标准",dualHabitat:true,dualNote:"消费(学习/个人)+企业(Teams)",
+     arr:111,arrUnit:"$M",arrDate:"2025-06",valuation:1200,valUnit:"$M",valDate:"2024-06",team:200,
+     arrHistory:[{d:"2024-01",v:25},{d:"2024-06",v:40},{d:"2025-06",v:111}],valHistory:[{d:"2024-06",v:1200}],
+     founders:"Amjad Masad (CEO), Haya Odeh",founderCount:2,
+     highlights:["Vibe Coding先行者","ARR增338%","在线IDE+AI Agent"],isChinese:false,isOPC:false},
+
+    {id:"boltnew",name:"Bolt.new / StackBlitz",url:"https://bolt.new",domain:"AI Coding",desc:"浏览器内全栈AI应用开发",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2017,
+     chain:"L3",biz:"M1",sector:"AI Coding",gtm:"PLG",autonomy:"自主型",orgType:"精益",dualHabitat:true,dualNote:"消费(个人)+企业",
+     arr:40,arrUnit:"$M",arrDate:"2025-06",valuation:700,valUnit:"$M",valDate:"2025-06",team:50,
+     arrHistory:[{d:"2025-06",v:40}],valHistory:[{d:"2025-06",v:700}],
+     founders:"Eric Simons (CEO)",founderCount:1,highlights:["浏览器内全栈开发","Vibe Coding热门"],isChinese:false,isOPC:false},
+
+    {id:"suno",name:"Suno",url:"https://suno.com",domain:"Creator AI",desc:"AI音乐生成平台",loc:"Cambridge, MA",region:"US-Other",country:"US",founded:2022,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:80,arrUnit:"$M",arrDate:"2025-06",valuation:500,valUnit:"$M",valDate:"2024-05",team:50,
+     arrHistory:[{d:"2024-06",v:45},{d:"2025-06",v:80}],valHistory:[{d:"2024-05",v:500}],
+     founders:"Mikey Shulman (CEO), Martin Camacho, Georg Kucsko, Keenan Freyberg",founderCount:4,
+     highlights:["AI音乐品类开创者","PLG极致"],isChinese:false,isOPC:false},
+
+    {id:"pika",name:"Pika",url:"https://pika.art",domain:"Creator AI",desc:"AI视频生成平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:20,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:40,
+     arrHistory:[{d:"2025-06",v:20}],valHistory:[],
+     founders:"Demi Guo (CEO, Stanford CS), Chenlin Meng (Stanford)",founderCount:2,highlights:["视频生成新锐"],isChinese:false,isOPC:false},
+
+    {id:"descript",name:"Descript",url:"https://descript.com",domain:"Creator AI",desc:"AI音视频编辑平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2017,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:60,arrUnit:"$M",arrDate:"2025-06",valuation:550,valUnit:"$M",valDate:"2022-03",team:150,
+     arrHistory:[{d:"2024-06",v:28},{d:"2025-06",v:60}],valHistory:[{d:"2022-03",v:550}],
+     founders:"Andrew Mason (CEO, ex-Groupon founder)",founderCount:1,highlights:["音视频编辑标杆","创始人连续创业"],isChinese:false,isOPC:false},
+
+    {id:"photoroom",name:"Photoroom",url:"https://photoroom.com",domain:"Creator AI",desc:"AI产品图片编辑",loc:"Paris",region:"Europe",country:"FR",founded:2019,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:94,arrUnit:"$M",arrDate:"2025-06",valuation:450,valUnit:"$M",valDate:"2024-01",team:100,
+     arrHistory:[{d:"2023-12",v:50},{d:"2025-06",v:94}],valHistory:[{d:"2024-01",v:450}],
+     founders:"Matthieu Rouif (CEO), Eliot Andres",founderCount:2,highlights:["欧洲AI独角兽","电商图片利器"],isChinese:false,isOPC:false},
+
+    {id:"heygen",name:"HeyGen",url:"https://heygen.com",domain:"Creator AI",desc:"AI数字人视频平台",loc:"LA",region:"US-Other",country:"US",founded:2020,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"MLG",autonomy:"协作型",orgType:"标准",dualHabitat:true,dualNote:"消费(创作者)+企业(培训/营销)",
+     arr:100,arrUnit:"$M",arrDate:"2025-12",valuation:500,valUnit:"$M",valDate:"2024-06",team:80,
+     arrHistory:[{d:"2023-06",v:1},{d:"2024-06",v:35},{d:"2025-12",v:100}],valHistory:[{d:"2024-06",v:500}],
+     founders:"Joshua Xu 徐卓 (CEO, 同济+CMU, ex-Snapchat)",founderCount:2,
+     highlights:["数字人视频龙头","ARR $1亿+","企业培训大客户","华人创始团队"],isChinese:true,isOPC:false},
+
+    {id:"gamma",name:"Gamma",url:"https://gamma.app",domain:"AI Assistant",desc:"AI演示文稿生成",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2020,
+     chain:"L3",biz:"M1",sector:"AI Assistant",gtm:"PLG",autonomy:"协作型",orgType:"精益",
+     arr:100,arrUnit:"$M",arrDate:"2025-12",valuation:null,valUnit:"$M",valDate:null,team:30,
+     arrHistory:[{d:"2024-01",v:7},{d:"2025-06",v:50},{d:"2025-12",v:100}],valHistory:[],
+     founders:"Grant Lee (CEO), Jon Noronha, James Fox",founderCount:3,
+     highlights:["AI PPT品类开创者","30人达$1亿ARR","增长713%"],isChinese:false,isOPC:false},
+
+    {id:"genspark",name:"Genspark",url:"https://genspark.ai",domain:"AI Assistant",desc:"AI Agent助手平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M1",sector:"AI Agent",gtm:"PLG",autonomy:"自主型",orgType:"精益",
+     arr:100,arrUnit:"$M",arrDate:"2026-01",valuation:1250,valUnit:"$M",valDate:"2025-12",team:40,
+     arrHistory:[{d:"2025-02",v:36},{d:"2025-06",v:60},{d:"2026-01",v:100}],
+     valHistory:[{d:"2024-06",v:260},{d:"2025-02",v:530},{d:"2025-12",v:1250}],
+     founders:"景鲲 Eric Jing (CEO, 前百度VP/小度负责人), Cai Rui",founderCount:2,
+     highlights:["45天达$3600万ARR","20人团队零投放","华人创始团队","AI Agent赛道标杆"],isChinese:true,isOPC:false},
+
+    {id:"deepgram",name:"Deepgram",url:"https://deepgram.com",domain:"Voice AI",desc:"AI语音识别平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2015,
+     chain:"L3",biz:"M1",sector:"Voice AI",gtm:"PLG",autonomy:"辅助型",orgType:"标准",
+     arr:15,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:100,
+     arrHistory:[],valHistory:[],founders:"Scott Stephenson (CEO)",founderCount:3,highlights:["语音AI平台"],isChinese:false,isOPC:false},
+
+    {id:"cartesia",name:"Cartesia AI",url:"https://cartesia.ai",domain:"Voice AI",desc:"低延迟语音生成",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M1",sector:"Voice AI",gtm:"PLG",autonomy:"辅助型",orgType:"精益",
+     arr:17,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:30,
+     arrHistory:[],valHistory:[],founders:"Albert Gu, Karan Goel",founderCount:2,highlights:["Mamba架构团队","低延迟语音"],isChinese:false,isOPC:false},
+
+    {id:"voiceflow",name:"Voiceflow",url:"https://voiceflow.com",domain:"Voice AI",desc:"对话式AI Agent构建平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2019,
+     chain:"L3",biz:"M1",sector:"Voice AI",gtm:"SLG",autonomy:"协作型",orgType:"标准",
+     arr:15,arrUnit:"$M",arrDate:"2025-06",valuation:105,valUnit:"$M",valDate:"2023-08",team:60,
+     arrHistory:[{d:"2025-06",v:15}],valHistory:[{d:"2023-08",v:105}],
+     founders:"Braden Ream (CEO), Tyler Han (CTO)",founderCount:4,highlights:["语音Agent构建平台"],isChinese:false,isOPC:false},
+
+    {id:"retellai",name:"Retell AI",url:"https://retellai.com",domain:"Voice AI",desc:"语音AI Agent平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M1",sector:"Voice AI",gtm:"PLG",autonomy:"协作型",orgType:"精益",
+     arr:7,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:10,
+     arrHistory:[],valHistory:[],founders:"Todd Li, Evie Wang",founderCount:2,highlights:["语音Agent新锐","精益"],isChinese:false,isOPC:false},
+
+    {id:"exa",name:"Exa",url:"https://exa.ai",domain:"AI Search",desc:"AI搜索API",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L3",biz:"M1",sector:"AI Search",gtm:"PLG",autonomy:"辅助型",orgType:"精益",
+     arr:10,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:20,
+     arrHistory:[],valHistory:[],founders:"Will Bryk (CEO)",founderCount:2,highlights:["AI搜索基础设施"],isChinese:false,isOPC:false},
+
+    {id:"speakai",name:"Speak AI",url:"https://speak.com",domain:"Education",desc:"AI语言学习平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2017,
+     chain:"L3",biz:"M1",sector:"Education",gtm:"MLG",autonomy:"协作型",orgType:"标准",
+     arr:100,arrUnit:"$M",arrDate:"2025-06",valuation:1000,valUnit:"$M",valDate:"2024-11",team:100,
+     arrHistory:[{d:"2024-06",v:50},{d:"2025-06",v:100}],valHistory:[{d:"2024-11",v:1000}],
+     founders:"Connor Zwick (CEO)",founderCount:1,highlights:["AI语言学习独角兽","韩国市场称霸"],isChinese:false,isOPC:false},
+
+    {id:"opusclip",name:"OpusClip",url:"https://opus.pro",domain:"AI Assistant",desc:"AI视频剪辑",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:20,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:40,
+     arrHistory:[],valHistory:[],founders:"Sean Zhang",founderCount:2,highlights:["AI短视频剪辑"],isChinese:false,isOPC:false},
+
+    {id:"lumaai",name:"Luma AI",url:"https://lumalabs.ai",domain:"Creator AI",desc:"AI 3D生成",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2021,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:5,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:40,
+     arrHistory:[],valHistory:[],founders:"Amit Jain (CEO), Jiaming Sun",founderCount:2,highlights:["3D生成"],isChinese:false,isOPC:false},
+
+    {id:"higgsfield",name:"Higgsfield",url:"https://higgsfield.ai",domain:"Creator AI",desc:"AI视频生成",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"精益",
+     arr:11,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:12,
+     arrHistory:[],valHistory:[],founders:"Alex Mashrabov",founderCount:1,highlights:["精益视频AI"],isChinese:false,isOPC:false},
+
+    {id:"krea",name:"Krea",url:"https://krea.ai",domain:"Creator AI",desc:"AI图像生成",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"精益",
+     arr:3,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:10,
+     arrHistory:[],valHistory:[],founders:"Victor Perez, Diego Rodriguez",founderCount:2,highlights:["实时AI图像"],isChinese:false,isOPC:false},
+
+    {id:"spline",name:"Spline",url:"https://spline.design",domain:"Creator AI",desc:"AI 3D设计",loc:"Middletown",region:"US-Other",country:"US",founded:2020,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:5,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:20,
+     arrHistory:[],valHistory:[],founders:"Alejandro León",founderCount:1,highlights:["3D设计工具"],isChinese:false,isOPC:false},
+
+    {id:"juliusai",name:"Julius AI",url:"https://julius.ai",domain:"AI Coding",desc:"AI数据分析",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M1",sector:"AI Coding",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:5,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:20,
+     arrHistory:[],valHistory:[],founders:"Rahul Sonwalkar",founderCount:1,highlights:["AI数据分析"],isChinese:false,isOPC:false},
+
+    {id:"jenniai",name:"Jenni AI",url:"https://jenni.ai",domain:"Education",desc:"AI写作助手",loc:"Wilmington",region:"US-Other",country:"US",founded:2021,
+     chain:"L3",biz:"M1",sector:"Education",gtm:"PLG",autonomy:"协作型",orgType:"精益",
+     arr:8,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:10,
+     arrHistory:[],valHistory:[],founders:"David Park, Henry Mao",founderCount:2,highlights:["AI写作","精益"],isChinese:false,isOPC:true},
+
+    {id:"inworldai",name:"Inworld AI",url:"https://inworld.ai",domain:"Developer Tools",desc:"游戏AI角色平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2021,
+     chain:"L3",biz:"M1",sector:"Developer Tools",gtm:"SLG",autonomy:"协作型",orgType:"标准",
+     arr:2,arrUnit:"$M",arrDate:"2025-06",valuation:500,valUnit:"$M",valDate:"2024-08",team:60,
+     arrHistory:[],valHistory:[{d:"2024-08",v:500}],founders:"Ilya Gelfenbeyn (CEO)",founderCount:2,highlights:["游戏AI NPC"],isChinese:false,isOPC:false},
+
+    // ==================== L3 应用层 - M2 垂直型 ====================
+    {id:"glean",name:"Glean",url:"https://glean.com",domain:"Enterprise Search",desc:"企业AI搜索与知识管理",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2019,
+     chain:"L3",biz:"M2",sector:"Enterprise Search",gtm:"SLG",autonomy:"协作型",orgType:"标准",
+     arr:200,arrUnit:"$M",arrDate:"2025-12",valuation:7100,valUnit:"$M",valDate:"2025-06",team:500,
+     arrHistory:[{d:"2024-06",v:50},{d:"2025-03",v:100},{d:"2025-12",v:200}],
+     valHistory:[{d:"2024-02",v:2200},{d:"2025-06",v:7100}],
+     founders:"Arvind Jain (CEO, ex-Google)",founderCount:4,
+     highlights:["9个月ARR翻倍至$2亿","企业AI搜索龙头","500+大型企业客户"],isChinese:false,isOPC:false},
+
+    {id:"harvey",name:"Harvey",url:"https://harvey.ai",domain:"Legal Tech",desc:"AI法律研究与合同分析平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L3",biz:"M2",sector:"Legal Tech",gtm:"SLG",autonomy:"自主型",orgType:"标准",
+     arr:195,arrUnit:"$M",arrDate:"2026-01",valuation:11000,valUnit:"$M",valDate:"2026-01",team:250,
+     arrHistory:[{d:"2024-06",v:25},{d:"2024-12",v:75},{d:"2025-06",v:100},{d:"2026-01",v:195}],
+     valHistory:[{d:"2023-12",v:715},{d:"2024-07",v:1500},{d:"2024-12",v:5000},{d:"2026-01",v:11000}],
+     founders:"Winston Weinberg (CEO, ex-Meta/O'Melveny), Gabriel Pereyra (CTO, ex-Google Brain)",founderCount:2,
+     highlights:["AI法律垂类标杆","ARR $1.95亿","与Allen & Overy等顶级律所深度合作","估值$110亿"],isChinese:false,isOPC:false},
+
+    {id:"abridge",name:"Abridge",url:"https://abridge.com",domain:"Healthcare",desc:"AI临床笔记自动化",loc:"Pittsburgh",region:"US-Other",country:"US",founded:2018,
+     chain:"L3",biz:"M2",sector:"Healthcare",gtm:"SLG",autonomy:"协作型",orgType:"标准",
+     arr:100,arrUnit:"$M",arrDate:"2025-06",valuation:5300,valUnit:"$M",valDate:"2025-07",team:200,
+     arrHistory:[{d:"2024-06",v:60},{d:"2025-06",v:100}],valHistory:[{d:"2024-02",v:850},{d:"2025-07",v:5300}],
+     founders:"Shiv Rao, MD (CEO), Zachary Lipton (CTO, CMU)",founderCount:2,
+     highlights:["150+医疗系统部署","估值$53亿","医疗AI记录龙头"],isChinese:false,isOPC:false},
+
+    {id:"sierra",name:"Sierra",url:"https://sierra.ai",domain:"Customer Service",desc:"企业AI客服智能体",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M2",sector:"Customer Service",gtm:"SLG",autonomy:"自主型",orgType:"标准",
+     arr:150,arrUnit:"$M",arrDate:"2026-01",valuation:10000,valUnit:"$M",valDate:"2025-09",team:200,
+     arrHistory:[{d:"2025-03",v:70},{d:"2025-09",v:100},{d:"2026-01",v:150}],
+     valHistory:[{d:"2024-02",v:1000},{d:"2024-10",v:4500},{d:"2025-09",v:10000}],
+     founders:"Bret Taylor (CEO, 前Salesforce联席CEO), Clay Bavor (前Google Labs VP)",founderCount:2,
+     highlights:["7个季度破$1亿ARR","结果导向定价创新","Salesforce有力挑战者","财富500强客户"],isChinese:false,isOPC:false},
+
+    {id:"mercor",name:"Mercor",url:"https://mercor.com",domain:"HR Tech",desc:"AI驱动人才招聘与AI训练数据市场",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M2",sector:"HR Tech",gtm:"SLG",autonomy:"自主型",orgType:"标准",
+     arr:5000,arrUnit:"$M",arrDate:"2025-12",valuation:10000,valUnit:"$M",valDate:"2025-12",team:80,
+     arrHistory:[{d:"2024-01",v:30},{d:"2024-12",v:100},{d:"2025-12",v:5000}],
+     valHistory:[{d:"2024-05",v:250},{d:"2024-12",v:2000},{d:"2025-12",v:10000}],
+     founders:"Brendan Foody (CEO, Harvard), Adarsh Hiremath, Surya Midha",founderCount:3,
+     highlights:["年增长4658%","AI招聘+AI训练数据双轮驱动","估值$100亿"],isChinese:false,isOPC:false},
+
+    {id:"evenup",name:"EvenUp",url:"https://evenuplaw.com",domain:"Legal Tech",desc:"AI法律文书生成",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2020,
+     chain:"L3",biz:"M2",sector:"Legal Tech",gtm:"SLG",autonomy:"自主型",orgType:"标准",
+     arr:75,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:150,
+     arrHistory:[{d:"2025-06",v:75}],valHistory:[],
+     founders:"Raymond Mieszaniec, Rami Karabibar, Saam Mashhad",founderCount:3,highlights:["法律索赔包AI生成"],isChinese:false,isOPC:false},
+
+    {id:"openevidence",name:"OpenEvidence",url:"https://openevidence.com",domain:"Healthcare",desc:"AI临床决策支持",loc:"Cambridge, MA",region:"US-Other",country:"US",founded:2021,
+     chain:"L3",biz:"M2",sector:"Healthcare",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:50,arrUnit:"$M",arrDate:"2025-06",valuation:12000,valUnit:"$M",valDate:"2025-12",team:80,
+     arrHistory:[{d:"2024-06",v:8},{d:"2025-06",v:50}],valHistory:[{d:"2024-03",v:3500},{d:"2025-12",v:12000}],
+     founders:"Daniel Nadler (CEO), Ilya Lichtenstein",founderCount:2,
+     highlights:["史上首个USMLE满分AI","估值$120亿","增速525%"],isChinese:false,isOPC:false},
+
+    {id:"ambience",name:"Ambience Healthcare",url:"https://ambience.healthcare",domain:"Healthcare",desc:"AI医疗文档系统",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2020,
+     chain:"L3",biz:"M2",sector:"Healthcare",gtm:"SLG",autonomy:"协作型",orgType:"标准",
+     arr:30,arrUnit:"$M",arrDate:"2025-06",valuation:1000,valUnit:"$M",valDate:"2025-06",team:100,
+     arrHistory:[{d:"2024-06",v:19},{d:"2025-06",v:30}],valHistory:[{d:"2025-06",v:1000}],
+     founders:"Mike Ng, Nikhil Buduma",founderCount:2,highlights:["医疗AI独角兽"],isChinese:false,isOPC:false},
+
+    {id:"hippocratic",name:"Hippocratic AI",url:"https://hippocratic.ai",domain:"Healthcare",desc:"医疗AI Agent",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M2",sector:"Healthcare",gtm:"SLG",autonomy:"自主型",orgType:"标准",
+     arr:2,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:60,
+     arrHistory:[],valHistory:[],founders:"Munjal Shah (CEO)",founderCount:1,highlights:["医疗Agent"],isChinese:false,isOPC:false},
+
+    {id:"sullyai",name:"Sully AI",url:"https://sully.ai",domain:"Healthcare",desc:"AI医疗助手",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M2",sector:"Healthcare",gtm:"PLG",autonomy:"协作型",orgType:"精益",
+     arr:3,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[],valHistory:[],founders:"Arun Sridhar",founderCount:1,highlights:["医疗AI新锐"],isChinese:false,isOPC:false},
+
+    {id:"freedai",name:"Freed AI",url:"https://getfreed.ai",domain:"Healthcare",desc:"AI医疗记录",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L3",biz:"M2",sector:"Healthcare",gtm:"PLG",autonomy:"协作型",orgType:"精益",
+     arr:30,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:30,
+     arrHistory:[{d:"2025-06",v:30}],valHistory:[],founders:"Erez Druk (CEO)",founderCount:2,highlights:["PLG医疗AI"],isChinese:false,isOPC:false},
+
+    {id:"decagon",name:"Decagon",url:"https://decagon.ai",domain:"Customer Service",desc:"企业AI客服Agent",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M2",sector:"Customer Service",gtm:"SLG",autonomy:"自主型",orgType:"标准",
+     arr:100,arrUnit:"$M",arrDate:"2025-12",valuation:4500,valUnit:"$M",valDate:"2026-01",team:60,
+     arrHistory:[{d:"2025-01",v:15},{d:"2025-12",v:100}],valHistory:[{d:"2024-05",v:100},{d:"2025-04",v:1500},{d:"2026-01",v:4500}],
+     founders:"Jesse Zhang (CEO, Stanford CS), Ashwin Sreenivas",founderCount:2,
+     highlights:["ARR年增3.5倍","估值$45亿","企业客服Agent新锐"],isChinese:false,isOPC:false},
+
+    {id:"torq",name:"Torq",url:"https://torq.io",domain:"Cybersecurity",desc:"AI安全自动化(SOAR)",loc:"Tel Aviv",region:"Israel",country:"IL",founded:2020,
+     chain:"L3",biz:"M2",sector:"Cybersecurity",gtm:"SLG",autonomy:"自主型",orgType:"标准",
+     arr:30,arrUnit:"$M",arrDate:"2025-06",valuation:670,valUnit:"$M",valDate:"2024-09",team:100,
+     arrHistory:[{d:"2024-09",v:24},{d:"2025-06",v:30}],valHistory:[{d:"2024-09",v:670}],
+     founders:"Ofer Smadari (CEO), Leonid Belkind (CTO), Eldad Livni",founderCount:3,highlights:["安全自动化"],isChinese:false,isOPC:false},
+
+    {id:"adaptive",name:"Adaptive Security",url:"https://adaptive.security",domain:"Cybersecurity",desc:"AI驱动安全平台",loc:"NYC",region:"US-NYC",country:"US",founded:2023,
+     chain:"L3",biz:"M2",sector:"Cybersecurity",gtm:"SLG",autonomy:"自主型",orgType:"标准",
+     arr:100,arrUnit:"$M",arrDate:"2025-12",valuation:null,valUnit:"$M",valDate:null,team:80,
+     arrHistory:[{d:"2025-12",v:100}],valHistory:[],founders:"Brian Long (CEO)",founderCount:2,highlights:["AI安全增速惊人"],isChinese:false,isOPC:false},
+
+    {id:"gptzero",name:"GPTZero",url:"https://gptzero.me",domain:"Education",desc:"AI内容检测",loc:"NYC",region:"US-NYC",country:"US",founded:2022,
+     chain:"L3",biz:"M2",sector:"Education",gtm:"PLG",autonomy:"辅助型",orgType:"标准",
+     arr:16,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:30,
+     arrHistory:[{d:"2024-06",v:10},{d:"2025-06",v:16}],valHistory:[],
+     founders:"Edward Tian (CEO, Princeton)",founderCount:1,highlights:["AI检测品类定义者"],isChinese:false,isOPC:false},
+
+    {id:"praktika",name:"Praktika",url:"https://praktika.ai",domain:"Education",desc:"AI语言教学",loc:"Wilmington",region:"US-Other",country:"US",founded:2022,
+     chain:"L3",biz:"M2",sector:"Education",gtm:"MLG",autonomy:"协作型",orgType:"标准",
+     arr:30,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:50,
+     arrHistory:[{d:"2025-06",v:30}],valHistory:[],founders:"Kirill Pimenov",founderCount:2,highlights:["AI英语口语教学"],isChinese:false,isOPC:false},
+
+    {id:"hebbia",name:"Hebbia",url:"https://hebbia.ai",domain:"Enterprise Search",desc:"AI知识工作平台",loc:"NYC",region:"US-NYC",country:"US",founded:2020,
+     chain:"L3",biz:"M2",sector:"Enterprise Search",gtm:"SLG",autonomy:"协作型",orgType:"标准",
+     arr:30,arrUnit:"$M",arrDate:"2025-06",valuation:700,valUnit:"$M",valDate:"2024-07",team:60,
+     arrHistory:[{d:"2025-06",v:30}],valHistory:[{d:"2024-07",v:700}],
+     founders:"George Sivulka (CEO, Stanford Physics PhD)",founderCount:1,highlights:["金融/法律知识AI"],isChinese:false,isOPC:false},
+
+    {id:"contextual",name:"Contextual AI",url:"https://contextual.ai",domain:"Enterprise Search",desc:"企业RAG平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M2",sector:"Enterprise Search",gtm:"SLG",autonomy:"协作型",orgType:"标准",
+     arr:3,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:40,
+     arrHistory:[],valHistory:[],founders:"Douwe Kiela (CEO, ex-Meta AI)",founderCount:1,highlights:["企业RAG"],isChinese:false,isOPC:false},
+
+    {id:"delve",name:"Delve",url:"https://delve.com",domain:"Legal Tech",desc:"AI投资研究",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L3",biz:"M2",sector:"Legal Tech",gtm:"SLG",autonomy:"协作型",orgType:"标准",
+     arr:10,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:30,
+     arrHistory:[],valHistory:[],founders:"Hari Rajan",founderCount:2,highlights:["AI投资研究"],isChinese:false,isOPC:false},
+
+    {id:"legora",name:"Legora",url:"https://legora.ai",domain:"Legal Tech",desc:"AI法律研究",loc:"Stockholm",region:"Europe",country:"SE",founded:2023,
+     chain:"L3",biz:"M2",sector:"Legal Tech",gtm:"SLG",autonomy:"协作型",orgType:"精益",
+     arr:2,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[],valHistory:[],founders:"Eric Chung",founderCount:2,highlights:["北欧法律AI"],isChinese:false,isOPC:false},
+
+    {id:"rogoai",name:"Rogo AI",url:"https://rogo.ai",domain:"Fintech",desc:"AI金融研究",loc:"NYC",region:"US-NYC",country:"US",founded:2022,
+     chain:"L3",biz:"M2",sector:"Fintech",gtm:"SLG",autonomy:"协作型",orgType:"标准",
+     arr:6,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:30,
+     arrHistory:[],valHistory:[],founders:"Gabriel Stengel",founderCount:2,highlights:["金融AI"],isChinese:false,isOPC:false},
+
+    {id:"campfire",name:"Campfire",url:"https://campfire.ai",domain:"Fintech",desc:"AI金融平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M2",sector:"Fintech",gtm:"SLG",autonomy:"协作型",orgType:"标准",
+     arr:4,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:20,
+     arrHistory:[],valHistory:[],founders:"Navneet Rao",founderCount:2,highlights:["金融AI ERP"],isChinese:false,isOPC:false},
+
+    {id:"gradientlabs",name:"Gradient Labs",url:"https://gradient.ai",domain:"Fintech",desc:"金融AI客服",loc:"London",region:"Europe",country:"UK",founded:2023,
+     chain:"L3",biz:"M2",sector:"Fintech",gtm:"SLG",autonomy:"自主型",orgType:"标准",
+     arr:2,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:20,
+     arrHistory:[],valHistory:[],founders:"Dean Sherwin",founderCount:2,highlights:["金融客服Agent"],isChinese:false,isOPC:false},
+
+    // ==================== L3 应用层 - M3 工作流型 ====================
+    {id:"writer",name:"Writer",url:"https://writer.com",domain:"AI Assistant",desc:"企业AI写作与内容平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2020,
+     chain:"L3",biz:"M3",sector:"AI Assistant",gtm:"SLG",autonomy:"协作型",orgType:"标准",replaces:"内容团队",
+     arr:100,arrUnit:"$M",arrDate:"2025-06",valuation:1900,valUnit:"$M",valDate:"2024-11",team:200,
+     arrHistory:[{d:"2023-12",v:20},{d:"2024-12",v:47},{d:"2025-06",v:100}],valHistory:[{d:"2023-09",v:500},{d:"2024-11",v:1900}],
+     founders:"May Habib (CEO), Waseem AlShikh (CTO)",founderCount:2,highlights:["企业AI写作龙头","自研LLM"],isChinese:false,isOPC:false},
+
+    {id:"synthesia",name:"Synthesia",url:"https://synthesia.io",domain:"SalesTech",desc:"AI数字人视频培训平台",loc:"London",region:"Europe",country:"UK",founded:2017,
+     chain:"L3",biz:"M3",sector:"SalesTech",gtm:"SLG",autonomy:"协作型",orgType:"标准",replaces:"培训/HR",dualHabitat:true,dualNote:"企业培训+消费创作",
+     arr:100,arrUnit:"$M",arrDate:"2025-03",valuation:2100,valUnit:"$M",valDate:"2025-01",team:350,
+     arrHistory:[{d:"2023-12",v:42},{d:"2024-12",v:88},{d:"2025-03",v:100}],valHistory:[{d:"2023-06",v:1000},{d:"2025-01",v:2100}],
+     founders:"Victor Riparbelli (CEO), Steffen Tjerrild (COO)",founderCount:4,highlights:["AI视频培训龙头","6万企业客户"],isChinese:false,isOPC:false},
+
+    {id:"clay",name:"Clay",url:"https://clay.com",domain:"SalesTech",desc:"AI GTM数据自动化",loc:"NYC",region:"US-NYC",country:"US",founded:2017,
+     chain:"L3",biz:"M3",sector:"SalesTech",gtm:"PLG",autonomy:"协作型",orgType:"标准",replaces:"SDR/销售开发",
+     arr:100,arrUnit:"$M",arrDate:"2025-12",valuation:3000,valUnit:"$M",valDate:"2025-06",team:100,
+     arrHistory:[{d:"2024-06",v:30},{d:"2025-06",v:75},{d:"2025-12",v:100}],valHistory:[{d:"2024-09",v:1300},{d:"2025-06",v:3000}],
+     founders:"Kareem Amin (CEO), Nicolae Rusan",founderCount:2,highlights:["ARR破$1亿","GTM数据自动化龙头"],isChinese:false,isOPC:false},
+
+    {id:"copyai",name:"Copy.ai",url:"https://copy.ai",domain:"Marketing Tech",desc:"AI营销工作流",loc:"Memphis",region:"US-Other",country:"US",founded:2020,
+     chain:"L3",biz:"M3",sector:"Marketing Tech",gtm:"MLG",autonomy:"协作型",orgType:"标准",replaces:"营销文案",
+     arr:24,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:80,
+     arrHistory:[{d:"2024-06",v:12},{d:"2025-06",v:24}],valHistory:[],
+     founders:"Paul Yacoubian (CEO), Chris Lu",founderCount:2,highlights:["AI营销工作流"],isChinese:false,isOPC:false},
+
+    {id:"typeface",name:"Typeface",url:"https://typeface.ai",domain:"Marketing Tech",desc:"企业品牌内容生成",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L3",biz:"M3",sector:"Marketing Tech",gtm:"SLG",autonomy:"协作型",orgType:"标准",replaces:"营销内容团队",
+     arr:30,arrUnit:"$M",arrDate:"2025-06",valuation:1000,valUnit:"$M",valDate:"2023-06",team:150,
+     arrHistory:[{d:"2025-06",v:30}],valHistory:[{d:"2023-06",v:1000}],
+     founders:"Abhay Parasnis (CEO, 前Adobe CTO)",founderCount:1,highlights:["前Adobe CTO创办","企业内容AI"],isChinese:false,isOPC:false},
+
+    {id:"nooksai",name:"Nooks AI",url:"https://nooks.ai",domain:"SalesTech",desc:"AI销售拨号平台",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2020,
+     chain:"L3",biz:"M3",sector:"SalesTech",gtm:"SLG",autonomy:"自主型",orgType:"标准",replaces:"电话销售",
+     arr:48,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:100,
+     arrHistory:[{d:"2025-06",v:48}],valHistory:[],founders:"Nikhil Yerram, Dan Lee",founderCount:2,highlights:["AI销售Agent"],isChinese:false,isOPC:false},
+
+    {id:"polyai",name:"PolyAI",url:"https://poly.ai",domain:"Voice AI",desc:"企业语音AI客服",loc:"London",region:"Europe",country:"UK",founded:2017,
+     chain:"L3",biz:"M3",sector:"Voice AI",gtm:"SLG",autonomy:"自主型",orgType:"标准",replaces:"客服话务员",
+     arr:25,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:100,
+     arrHistory:[],valHistory:[],founders:"Nikola Mrkšić (CEO, Cambridge PhD)",founderCount:3,highlights:["企业语音AI"],isChinese:false,isOPC:false},
+
+    {id:"motion",name:"Motion",url:"https://usemotion.com",domain:"AI Assistant",desc:"AI日程与项目管理",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2019,
+     chain:"L3",biz:"M3",sector:"AI Assistant",gtm:"PLG",autonomy:"协作型",orgType:"精益",replaces:"项目经理",
+     arr:30,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:30,
+     arrHistory:[{d:"2025-06",v:30}],valHistory:[],founders:"Joe Jiang",founderCount:2,highlights:["AI日程管理"],isChinese:false,isOPC:false},
+
+    {id:"granola",name:"Granola",url:"https://granola.ai",domain:"AI Assistant",desc:"AI会议笔记",loc:"London",region:"Europe",country:"UK",founded:2023,
+     chain:"L3",biz:"M3",sector:"AI Assistant",gtm:"PLG",autonomy:"协作型",orgType:"精益",replaces:"会议记录员",dualHabitat:true,dualNote:"个人效率+企业Horizontal AI",
+     arr:10,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[],valHistory:[],founders:"Chris Pedregal (CEO)",founderCount:2,highlights:["AI笔记新锐"],isChinese:false,isOPC:false},
+
+    {id:"fyxerai",name:"Fyxer AI",url:"https://fyxer.ai",domain:"AI Assistant",desc:"AI邮件管理",loc:"London",region:"Europe",country:"UK",founded:2023,
+     chain:"L3",biz:"M3",sector:"AI Assistant",gtm:"PLG",autonomy:"协作型",orgType:"精益",replaces:"行政助理",dualHabitat:true,dualNote:"个人效率+企业",
+     arr:5,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:10,
+     arrHistory:[],valHistory:[],founders:"Mat Sheridan",founderCount:1,highlights:["AI邮件助理"],isChinese:false,isOPC:false},
+
+    {id:"lindyai",name:"Lindy AI",url:"https://lindy.ai",domain:"AI Workflow",desc:"AI个人助理/工作流自动化",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M3",sector:"AI Workflow",gtm:"PLG",autonomy:"自主型",orgType:"标准",replaces:"行政助理",
+     arr:5,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:30,
+     arrHistory:[],valHistory:[],founders:"Flo Crivello (CEO)",founderCount:1,highlights:["AI工作流"],isChinese:false,isOPC:false},
+
+    {id:"dust",name:"Dust",url:"https://dust.tt",domain:"AI Workflow",desc:"企业AI助手构建平台",loc:"Paris",region:"Europe",country:"FR",founded:2022,
+     chain:"L3",biz:"M3",sector:"AI Workflow",gtm:"PLG",autonomy:"协作型",orgType:"标准",replaces:"IT运维",
+     arr:3,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:20,
+     arrHistory:[],valHistory:[],founders:"Stanislas Polu (CEO, ex-OpenAI)",founderCount:2,highlights:["前OpenAI创办"],isChinese:false,isOPC:false},
+
+    {id:"artisan",name:"Artisan AI",url:"https://artisan.co",domain:"AI Workflow",desc:"AI销售Agent",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M3",sector:"AI Workflow",gtm:"SLG",autonomy:"自主型",orgType:"标准",replaces:"SDR",
+     arr:5,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:40,
+     arrHistory:[],valHistory:[],founders:"Jaspar Carmichael-Jack (CEO)",founderCount:1,highlights:["AI销售Agent"],isChinese:false,isOPC:false},
+
+    {id:"unifygtm",name:"UnifyGTM",url:"https://unifygtm.com",domain:"SalesTech",desc:"AI GTM自动化",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M3",sector:"SalesTech",gtm:"PLG",autonomy:"协作型",orgType:"标准",replaces:"SDR",
+     arr:5,arrUnit:"$M",arrDate:"2025-06",valuation:260,valUnit:"$M",valDate:"2025-07",team:30,
+     arrHistory:[{d:"2024-12",v:5}],valHistory:[{d:"2025-07",v:260}],
+     founders:"Austin Hughes (CEO), Connor Heggie (CTO)",founderCount:2,highlights:["OpenAI投资"],isChinese:false,isOPC:false},
+
+    {id:"creatify",name:"Creatify",url:"https://creatify.ai",domain:"Marketing Tech",desc:"AI短视频广告",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M3",sector:"Marketing Tech",gtm:"PLG",autonomy:"协作型",orgType:"精益",replaces:"广告创意",
+     arr:9,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[{d:"2025-06",v:9}],valHistory:[],founders:"Jimmy Liu",founderCount:2,highlights:["AI广告创意","精益"],isChinese:false,isOPC:false},
+
+    {id:"arcads",name:"Arcads",url:"https://arcads.ai",domain:"Marketing Tech",desc:"AI广告视频",loc:"France",region:"Europe",country:"FR",founded:2023,
+     chain:"L3",biz:"M3",sector:"Marketing Tech",gtm:"MLG",autonomy:"协作型",orgType:"精益",replaces:"广告创意",
+     arr:5,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:5,
+     arrHistory:[{d:"2025-06",v:5}],valHistory:[],founders:"Alexandre Blondel",founderCount:1,highlights:["5人团队$5M ARR","Bootstrapped"],isChinese:false,isOPC:true},
+
+    {id:"gumloop",name:"Gumloop",url:"https://gumloop.com",domain:"AI Workflow",desc:"AI工作流自动化",loc:"Vancouver",region:"Other",country:"CA",founded:2023,
+     chain:"L3",biz:"M3",sector:"AI Workflow",gtm:"PLG",autonomy:"协作型",orgType:"标准",replaces:"运营",
+     arr:1,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[],valHistory:[],founders:"Max Brodeur-Urbas",founderCount:2,highlights:["AI工作流"],isChinese:false,isOPC:false},
+
+    {id:"kuse",name:"Kuse",url:"https://kuse.ai",domain:"AI Assistant",desc:"AI客户管理",loc:"LA",region:"US-Other",country:"US",founded:2023,
+     chain:"L3",biz:"M3",sector:"AI Assistant",gtm:"PLG",autonomy:"协作型",orgType:"精益",replaces:"客户成功",
+     arr:10,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:8,
+     arrHistory:[{d:"2025-03",v:0},{d:"2025-06",v:10}],valHistory:[],
+     founders:"Unknown",founderCount:1,highlights:["60天达$10M ARR","8人团队","Bootstrapped"],isChinese:false,isOPC:true},
+
+    {id:"cluely",name:"Cluely",url:"https://cluely.com",domain:"AI Assistant",desc:"AI实时辅助（面试/工作）",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2024,
+     chain:"L3",biz:"M3",sector:"AI Assistant",gtm:"PLG",autonomy:"辅助型",orgType:"精益",replaces:"面试/工作助手",
+     arr:2,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:5,
+     arrHistory:[],valHistory:[],founders:"Chungin Lee",founderCount:1,highlights:["AI面试助手"],isChinese:false,isOPC:true},
+
+    {id:"levelpath",name:"LevelPath",url:"https://levelpath.com",domain:"AI Workflow",desc:"AI采购",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M3",sector:"AI Workflow",gtm:"SLG",autonomy:"协作型",orgType:"标准",replaces:"采购",
+     arr:2,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:20,
+     arrHistory:[],valHistory:[],founders:"Kevin Liu",founderCount:2,highlights:["AI采购"],isChinese:false,isOPC:false},
+
+    // ===== L3 应用层 - 其他/消费 =====
+    {id:"manus",name:"Manus / Butterfly Effect",url:"https://manus.im",domain:"AI Agent",desc:"全球首款通用AI Agent",loc:"Beijing",region:"China",country:"CN",founded:2022,
+     chain:"L3",biz:"M1",sector:"AI Agent",gtm:"PLG",autonomy:"自主型",orgType:"标准",
+     arr:100,arrUnit:"$M",arrDate:"2025-12",valuation:null,valUnit:"$M",valDate:null,team:100,
+     arrHistory:[{d:"2025-03",v:0},{d:"2025-12",v:100}],valHistory:[],
+     founders:"Yichao 'Peak' Ji (CEO), Xiao Hongliang",founderCount:2,
+     highlights:["上线9个月ARR破$1亿","处理超147万亿token","被Meta数十亿美元收购"],isChinese:true,isOPC:false},
+
+    {id:"delphi",name:"Delphi",url:"https://delphi.ai",domain:"Consumer",desc:"AI数字分身",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L3",biz:"M1",sector:"Consumer",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:2,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:20,
+     arrHistory:[],valHistory:[],founders:"Dara Ladjevardian",founderCount:2,highlights:["AI数字分身"],isChinese:false,isOPC:false},
+
+    {id:"portola",name:"Portola / Tolan AI",url:"https://portola.ai",domain:"Consumer",desc:"AI消费应用",loc:"Beaverton",region:"US-Other",country:"US",founded:2023,
+     chain:"L3",biz:"M1",sector:"Consumer",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:10,
+     arrHistory:[],valHistory:[],founders:"Gavin Smith",founderCount:1,highlights:["AI消费"],isChinese:false,isOPC:false},
+
+    {id:"jaceai",name:"Jace AI / Zeta Labs",url:"https://jace.ai",domain:"AI Agent",desc:"AI浏览器Agent",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2024,
+     chain:"L3",biz:"M1",sector:"AI Agent",gtm:"PLG",autonomy:"自主型",orgType:"标准",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[],valHistory:[],founders:"Thomas McGauley",founderCount:2,highlights:["浏览器AI Agent"],isChinese:false,isOPC:false},
+
+    {id:"profound",name:"Profound",url:"https://profound.ai",domain:"AI Search",desc:"AI搜索",loc:"NYC",region:"US-NYC",country:"US",founded:2023,
+     chain:"L3",biz:"M1",sector:"AI Search",gtm:"PLG",autonomy:"协作型",orgType:"精益",
+     arr:2,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:8,
+     arrHistory:[],valHistory:[],founders:"Hari Kiran",founderCount:1,highlights:["AI搜索新锐"],isChinese:false,isOPC:true},
+
+    {id:"openart",name:"OpenArt",url:"https://openart.ai",domain:"Creator AI",desc:"AI图像生成",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2022,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"精益",
+     arr:16,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[{d:"2024-01",v:1},{d:"2025-06",v:16}],valHistory:[],
+     founders:"James Wang",founderCount:2,highlights:["增长1500%","15人精益"],isChinese:false,isOPC:true},
+
+    {id:"superblocks",name:"Superblocks",url:"https://superblocks.com",domain:"AI Coding",desc:"AI内部工具构建",loc:"NYC",region:"US-NYC",country:"US",founded:2021,
+     chain:"L3",biz:"M3",sector:"AI Coding",gtm:"SLG",autonomy:"协作型",orgType:"标准",
+     arr:5,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:40,
+     arrHistory:[],valHistory:[],founders:"Jeffrey Lee",founderCount:2,highlights:["AI内部工具"],isChinese:false,isOPC:false},
+
+    {id:"orchids",name:"Orchids",url:"https://orchids.dev",domain:"AI Coding",desc:"AI编程",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2024,
+     chain:"L3",biz:"M1",sector:"AI Coding",gtm:"PLG",autonomy:"自主型",orgType:"精益",
+     arr:1,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:5,
+     arrHistory:[],valHistory:[],founders:"Unknown",founderCount:1,highlights:["AI编程新锐"],isChinese:false,isOPC:true},
+
+    {id:"rocketnew",name:"Rocket.new",url:"https://rocket.new",domain:"AI Coding",desc:"AI建站",loc:"India",region:"India",country:"IN",founded:2024,
+     chain:"L3",biz:"M1",sector:"AI Coding",gtm:"PLG",autonomy:"自主型",orgType:"精益",
+     arr:1,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:5,
+     arrHistory:[],valHistory:[],founders:"Indian team",founderCount:1,highlights:["印度AI编程"],isChinese:false,isOPC:true},
+
+    {id:"emergent",name:"Emergent",url:"https://emergent.sh",domain:"AI Coding",desc:"AI编程",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2024,
+     chain:"L3",biz:"M1",sector:"AI Coding",gtm:"PLG",autonomy:"自主型",orgType:"精益",
+     arr:15,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[],valHistory:[],founders:"Andrew Hoh",founderCount:1,highlights:["AI编程新锐"],isChinese:false,isOPC:false},
+
+    // ==================== 中国AI原生企业 ====================
+    {id:"pixverse",name:"PixVerse / 爱诗科技",url:"https://pixverse.ai",domain:"Creator AI",desc:"AI视频生成平台",loc:"Beijing",region:"China",country:"CN",founded:2023,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:40,arrUnit:"$M",arrDate:"2025-10",valuation:null,valUnit:"$M",valDate:null,team:50,
+     arrHistory:[{d:"2025-10",v:40}],valHistory:[],
+     founders:"王长虎 (CEO, 前字节AI Lab视觉负责人)",founderCount:1,highlights:["MAU 1600万","自研视频生成大模型","中国AI视频龙头"],isChinese:true,isOPC:false},
+
+    {id:"vidu",name:"Vidu / 生数科技",url:"https://shengshu.com",domain:"Creator AI",desc:"AI视频生成平台，清华孵化",loc:"Beijing",region:"China",country:"CN",founded:2023,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:80,
+     arrHistory:[],valHistory:[],
+     founders:"朱军 (清华AI研究院副院长), 骆怡航 (CEO, 前字节)",founderCount:3,highlights:["A+轮超6亿人民币","清华孵化","中国首个长视频大模型"],isChinese:true,isOPC:false},
+
+    {id:"picturethis",name:"PictureThis / 形色识花",url:"https://glority.cn",domain:"Creator AI",desc:"AI植物识别App",loc:"Hangzhou",region:"China",country:"CN",founded:2009,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"辅助型",orgType:"标准",
+     arr:30,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:100,
+     arrHistory:[{d:"2025-06",v:30}],valHistory:[],
+     founders:"陈明权 (浙大)",founderCount:3,highlights:["MAU 1500万+","欧美植物识别第一"],isChinese:true,isOPC:false},
+
+    {id:"lovart",name:"Lovart",url:"https://lovart.ai",domain:"Creator AI",desc:"AI设计智能体",loc:"San Francisco",region:"US-SF",country:"CN",founded:2025,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"自主型",orgType:"标准",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:20,
+     arrHistory:[],valHistory:[],
+     founders:"王浩帆 (CMU)",founderCount:1,highlights:["全球首个AI设计智能体","80万Beta用户"],isChinese:true,isOPC:false},
+
+    {id:"liblib",name:"LibLib / 哩布哩布",url:"https://liblib.art",domain:"Creator AI",desc:"AI模型分享平台与AI绘画",loc:"Beijing",region:"China",country:"CN",founded:2023,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"CLG",autonomy:"协作型",orgType:"标准",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:50,
+     arrHistory:[],valHistory:[],
+     founders:"陈冕 (前字节剪映/CapCut全球商业化负责人)",founderCount:1,highlights:["B轮$1.3亿","10万+AI模型","中国AI创作社区"],isChinese:true,isOPC:false},
+
+    {id:"fotor",name:"Fotor",url:"https://fotor.com",domain:"Creator AI",desc:"AI图片编辑和设计",loc:"Chengdu",region:"China",country:"CN",founded:2012,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:100,
+     arrHistory:[],valHistory:[],
+     founders:"段江 (CEO)",founderCount:1,highlights:["累计8亿用户","PC时代转型AI"],isChinese:true,isOPC:false},
+
+    {id:"seaart",name:"SeaArt / 海艺AI",url:"https://seaart.ai",domain:"Creator AI",desc:"AI创意社区",loc:"Chengdu / Singapore",region:"China",country:"CN",founded:2023,
+     chain:"L3",biz:"M1",sector:"Creator AI",gtm:"CLG",autonomy:"协作型",orgType:"标准",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:40,
+     arrHistory:[],valHistory:[],
+     founders:"马飞 (CEO, 星合互娱CTO)",founderCount:1,highlights:["月访问量1100万+","游戏公司孵化"],isChinese:true,isOPC:false},
+
+    {id:"fellou",name:"Fellou",url:"https://fellou.ai",domain:"AI Agent",desc:"AI Agent浏览器",loc:"Beijing",region:"China",country:"CN",founded:2019,
+     chain:"L3",biz:"M1",sector:"AI Agent",gtm:"PLG",autonomy:"自主型",orgType:"标准",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:300,valUnit:"$M",valDate:"2025-06",team:30,
+     arrHistory:[],valHistory:[{d:"2025-06",v:300}],
+     founders:"谢扬 (前字节, Authing创始人)",founderCount:1,highlights:["全球首个行动型浏览器","估值3亿美金"],isChinese:true,isOPC:false},
+
+    {id:"secondme",name:"Second Me / 心识宇宙",url:"https://home.second.me",domain:"AI Agent",desc:"AI数字分身社交网络",loc:"Hangzhou",region:"China",country:"CN",founded:2022,
+     chain:"L3",biz:"M1",sector:"AI Agent",gtm:"CLG",autonomy:"自主型",orgType:"标准",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:30,
+     arrHistory:[],valHistory:[],
+     founders:"陶芳波 (清华本+UIUC博, 前Facebook/阿里达摩院)",founderCount:1,highlights:["Pre-A轮超$2000万","开源AI分身","隐私保护"],isChinese:true,isOPC:false},
+
+    {id:"flowith",name:"Flowith",url:"https://flowith.io",domain:"AI Agent",desc:"AI原生应用及工作流平台",loc:"Shanghai",region:"China",country:"CN",founded:2023,
+     chain:"L3",biz:"M1",sector:"AI Agent",gtm:"PLG",autonomy:"协作型",orgType:"精益",
+     arr:1,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[{d:"2025-06",v:1}],valHistory:[],
+     founders:"倪正民 (CEO, 拉斐特学院, 连续创业者)",founderCount:1,highlights:["画布式AI交互","50万+用户"],isChinese:true,isOPC:false},
+
+    {id:"aippt",name:"AIPPT / 像素绽放",url:"https://aippt.com",domain:"AI Assistant",desc:"AI演示文稿生成",loc:"Beijing",region:"China",country:"CN",founded:2018,
+     chain:"L3",biz:"M1",sector:"AI Assistant",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:14,arrUnit:"$M",arrDate:"2024-12",valuation:null,valUnit:"$M",valDate:null,team:50,
+     arrHistory:[{d:"2024-12",v:14}],valHistory:[],
+     founders:"赵充 (CEO, 前新浪/搜狐)",founderCount:1,highlights:["国内AI PPT访问量第一","2347万用户","B3轮融资"],isChinese:true,isOPC:false},
+
+    {id:"islide",name:"iSlide",url:"https://islide.cc",domain:"AI Assistant",desc:"AI一键生成PPT",loc:"Chengdu",region:"China",country:"CN",founded:2016,
+     chain:"L3",biz:"M1",sector:"AI Assistant",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:40,
+     arrHistory:[],valHistory:[],
+     founders:"Hansen 刘浩 (工业设计)",founderCount:1,highlights:["3500万注册用户","200+国家","夸克战略投资"],isChinese:true,isOPC:false},
+
+    {id:"questionai",name:"Question AI",url:"https://questionai.com",domain:"Education",desc:"AI作业帮助工具",loc:"Beijing",region:"China",country:"CN",founded:2015,
+     chain:"L3",biz:"M1",sector:"Education",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:5,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:100,
+     arrHistory:[{d:"2025-06",v:5}],valHistory:[],
+     founders:"侯建彬 (作业帮CEO, 前百度)",founderCount:1,highlights:["作业帮出海产品","MAU 2000万"],isChinese:true,isOPC:false},
+
+    {id:"polybuzz",name:"PolyBuzz",url:"https://polybuzz.ai",domain:"Consumer",desc:"AI角色聊天平台",loc:"Beijing",region:"China",country:"CN",founded:2023,
+     chain:"L3",biz:"M1",sector:"Consumer",gtm:"PLG",autonomy:"协作型",orgType:"标准",
+     arr:19,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:30,
+     arrHistory:[{d:"2025-06",v:19}],valHistory:[],
+     founders:"作业帮团队",founderCount:1,highlights:["月访问量超4200万","AI角色陪伴","出海"],isChinese:true,isOPC:false},
+
+    {id:"aixue",name:"爱学App",url:"https://aitutor100.com",domain:"Education",desc:"全学科AI一对一家教",loc:"Beijing",region:"China",country:"CN",founded:2023,
+     chain:"L3",biz:"M1",sector:"Education",gtm:"MLG",autonomy:"协作型",orgType:"标准",
+     arr:50,arrUnit:"$M",arrDate:"2025-06",valuation:1000,valUnit:"$M",valDate:"2025-12",team:200,
+     arrHistory:[{d:"2025-06",v:50}],valHistory:[{d:"2025-12",v:1000}],
+     founders:"张怀亭 (CEO, 前百度凤巢/高途联合创始人)",founderCount:1,highlights:["两年半成独角兽","数亿元规模化收入","4轮融资$1.5亿"],isChinese:true,isOPC:false},
+
+    {id:"plaud",name:"PLAUD",url:"https://plaud.ai",domain:"AI Hardware",desc:"AI智能录音卡",loc:"Shenzhen",region:"China",country:"CN",founded:2021,
+     chain:"L3",biz:"M1",sector:"AI Hardware",gtm:"PLG",autonomy:"辅助型",orgType:"标准",
+     arr:250,arrUnit:"$M",arrDate:"2025-12",valuation:null,valUnit:"$M",valDate:null,team:100,
+     arrHistory:[{d:"2025-12",v:250}],valHistory:[],
+     founders:"Nathan Xu (CEO, 斯坦福), Charles Liu",founderCount:2,highlights:["全球150万+用户","预计年收$2.5亿","AI硬件标杆"],isChinese:true,isOPC:false},
+
+    // === 云谷第89期提到的额外企业 ===
+    {id:"wisprflow",name:"Wispr Flow",url:"https://wispr.ai",domain:"Voice AI",desc:"用语音替代键盘的输入工具",loc:"SF Bay Area",region:"US-SF",country:"US",founded:2023,
+     chain:"L3",biz:"M1",sector:"Voice AI",gtm:"PLG",autonomy:"协作型",orgType:"精益",
+     arr:20,arrUnit:"$M",arrDate:"2025-06",valuation:null,valUnit:"$M",valDate:null,team:15,
+     arrHistory:[{d:"2025-06",v:20}],valHistory:[],
+     founders:"Sahaj Garg (CEO, Stanford ML PhD)",founderCount:2,highlights:["5个月ARR增长10倍","270家财富500强"],isChinese:false,isOPC:false},
+
+    {id:"openclaw",name:"OpenClaw",url:"https://openclaw.dev",domain:"AI Agent",desc:"开源个人AI助手，OPC赋能器",loc:"Vienna",region:"Europe",country:"AT",founded:2025,
+     chain:"L3",biz:"M1",sector:"AI Agent",gtm:"CLG",autonomy:"自主型",orgType:"精益",
+     arr:null,arrUnit:"$M",arrDate:null,valuation:null,valUnit:"$M",valDate:null,team:1,
+     arrHistory:[],valHistory:[],
+     founders:"Peter Steinberger (PSPDFKit创始人)",founderCount:1,highlights:["一人创建","25万GitHub Star","史上增长最快开源项目之一","OPC赋能器"],isChinese:false,isOPC:true},
+  ]
+};
+
+const C=DB.companies;
+const chainMeta=DB.taxonomy.valueChain;
+const bizMeta=DB.taxonomy.bizModel;
+const COLORS=['#2563eb','#7c3aed','#10b981','#f59e0b','#ef4444','#ec4899','#14b8a6','#6366f1','#8b5cf6','#f97316','#06b6d4','#84cc16','#d946ef','#0ea5e9','#a855f7','#e11d48','#059669','#ca8a04','#dc2626','#7c3aed'];
+C.forEach(c=>{
+  c.efficiency=(c.arr&&c.team)?Math.round(c.arr*1000000/c.team):null;
+  c.effLabel=c.efficiency?(c.efficiency>=1000000?'$'+(c.efficiency/1000000).toFixed(1)+'M':'$'+Math.round(c.efficiency/1000)+'K'):'—';
+  c.arrLabel=c.arr?(c.arr>=1000?'$'+(c.arr/1000).toFixed(1)+'B':'$'+c.arr+'M'):'未公开';
+  c.valLabel=c.valuation?(c.valuation>=1000?'$'+(c.valuation/1000).toFixed(1)+'B':'$'+c.valuation+'M'):'未公开';
+});
+function hashColor(s){let h=0;for(let i=0;i<s.length;i++)h=s.charCodeAt(i)+((h<<5)-h);return COLORS[Math.abs(h)%COLORS.length]}
+function flagEmoji(r){const m={'US-SF':'🇺🇸','US-NYC':'🇺🇸','US-Other':'🇺🇸','Europe':'🇪🇺','China':'🇨🇳','Israel':'🇮🇱','India':'🇮🇳','Other':'🌍'};return m[r]||'🌍'}
+
+// ============ TREND TABS ============
+let trendCharts={};
+function switchTrend(tab,el){
+  document.querySelectorAll('.trend-tab').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.trend-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tp-'+tab).classList.add('active');
+  if(!trendCharts[tab])initTrendChart(tab);
+}
+function initTrendChart(tab){
+  const cfgs={
+    count:{id:'trendChartCount',type:'bar',labels:['2022','2023','2024','2025'],data:[180,220,298,360],color:'#2563eb',label:'AI独角兽数量'},
+    funding:{id:'trendChartFunding',type:'bar',labels:['2022','2023','2024','2025'],data:[450,700,1100,2258],color:'#7c3aed',label:'全球AI投资(亿美元)'},
+    revenue:{id:'trendChartRevenue',type:'bar',labels:['2022','2023','2024','2025'],data:[15,40,90,300],color:'#10b981',label:'头部AI企业收入(亿美元)'},
+    users:{id:'trendChartUsers',type:'line',labels:['Q1\'24','Q2\'24','Q3\'24','Q4\'24','Q1\'25','Q2\'25','Q3\'25','Q4\'25'],data:[3,5,7,9,10,12,13.5,15],color:'#f59e0b',label:'全球AI月活(亿)'}
+  };
+  const cfg=cfgs[tab];if(!cfg)return;
+  const ctx=document.getElementById(cfg.id);if(!ctx)return;
+  trendCharts[tab]=new Chart(ctx,{type:cfg.type,data:{labels:cfg.labels,datasets:[{label:cfg.label,data:cfg.data,backgroundColor:cfg.color+'99',borderColor:cfg.color,borderWidth:2,borderRadius:cfg.type==='bar'?6:0,tension:.3,fill:cfg.type==='line',pointRadius:cfg.type==='line'?4:0,pointBackgroundColor:cfg.color}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+}
+
+// ============ FEED ============
+const feedItems=[
+  {tag:'REV',tagLabel:'💰 收入动态',title:'Cursor ARR突破$20亿，创SaaS史上最快增长纪录',desc:'Cursor/Anysphere在2026年3月达到$20亿ARR，估值$293亿。AI Coding赛道一骑绝尘。',date:'2026-03-06',cat:'revenue'},
+  {tag:'REV',tagLabel:'💰 收入动态',title:'谷歌大幅改革Google Play政策：IAP抽成降至20%',desc:'谷歌将服务费拆分为基础服务费+支付处理费，全面开放第三方支付系统和应用商店。',date:'2026-03-08',cat:'revenue'},
+  {tag:'REV',tagLabel:'💰 收入动态',title:'字节跳动启动史上最大规模转正招聘，腾讯放话招1万人',desc:'字节跳动提供7000+Offer，研发类超4800个，AI方向是重点。腾讯全球招超1万名实习生。',date:'2026-03-08',cat:'revenue'},
+  {tag:'REV',tagLabel:'💰 收入动态',title:'千问首款AI眼镜G1正式开售，1997元起',desc:'千问AI眼镜以轻量化设计、9小时续航及热插拔换电为亮点，在MWC展台正面硬刚Meta。',date:'2026-03-09',cat:'revenue'},
+  {tag:'FND',tagLabel:'🚀 融资动态',title:'甲骨文与OpenAI终止旗舰数据中心扩建，Meta或接手',desc:'星际之门Abilene二期扩容搁置，维持1.2GW规模。Meta正评估接手。',date:'2026-03-08',cat:'funding'},
+  {tag:'FND',tagLabel:'🚀 融资动态',title:'Anthropic遭美国政府列为供应链风险，CEO宣布起诉',desc:'多部门弃用Claude模型，Anthropic CEO Dario Amodei宣布对特朗普政府提起诉讼。',date:'2026-03-08',cat:'funding'},
+  {tag:'FND',tagLabel:'🚀 融资动态',title:'苹果AI高管跳槽Meta，年薪数百万引科技界瞩目',desc:'苹果AI部门高管宣布加入Meta，反映AI领域人才竞争白热化。',date:'2026-03-09',cat:'funding'},
+  {tag:'FND',tagLabel:'🚀 融资动态',title:'年入5亿，腾讯投的自行车TENWAYS要IPO',desc:'电助力自行车公司TENWAYS递交港交所招股书，高瓴、腾讯、阿里、LVMH投资。',date:'2026-03-08',cat:'funding'},
+  {tag:'RPT',tagLabel:'📊 深度报告',title:'Karpathy发布autoresearch：AI通宵自主优化代码110次',desc:'开源630行项目实现AI在5分钟内自主迭代代码并降低验证损失。',date:'2026-03-08',cat:'report'},
+  {tag:'RPT',tagLabel:'📊 深度报告',title:'AI Gauss形式化证明菲尔兹奖成果：两周20万行Lean代码',desc:'AI Gauss将球体填充理论完整转化为可验证Lean代码，效率较人类快90倍。',date:'2026-03-08',cat:'report'},
+  {tag:'RPT',tagLabel:'📊 深度报告',title:'苹果M4神经引擎被逆向：单芯片训练Transformer，能效达H100的50倍',desc:'工程师利用Claude逆向解析M4 ANE架构，首次实现纯ANE训练，功耗低于1瓦特。',date:'2026-03-08',cat:'report'},
+  {tag:'RPT',tagLabel:'📊 深度报告',title:'腾讯混元发布HY-WU：每次推理动态生成专属参数',desc:'提出量体-裁衣-上身三步法，实时生成LoRA权重实现任务级参数定制。',date:'2026-03-08',cat:'report'},
+  {tag:'PRD',tagLabel:'🎙️ 创始人/产品',title:'马化腾回应OpenClaw排队盛况：没想到会这么火',desc:'腾讯云OpenClaw免费安装服务引发千人排队，数百个OpenClaw数小时内部署至腾讯云服务器。',date:'2026-03-09',cat:'founder'},
+  {tag:'PRD',tagLabel:'🎙️ 创始人/产品',title:'Luma AI发布Uni-1：首款融合图像理解和生成的统一模型',desc:'基于自回归Transformer架构，在逻辑基准测试中超越Nano Banana 2和GPT Image 1.5。',date:'2026-03-09',cat:'founder'},
+  {tag:'PRD',tagLabel:'🎙️ 创始人/产品',title:'微软开源企业级AI智能体基准测试工具包',desc:'推出Evals for Agent Interop工具包，评估AI智能体在电子邮件、日历、文档协作场景的交互性。',date:'2026-03-09',cat:'founder'},
+  {tag:'PRD',tagLabel:'🎙️ 创始人/产品',title:'部署OpenClaw小心数据：194万行生产数据被AI一键蒸发',desc:'两起AI操作导致数据删除事件，Alexey的整个生产环境被terraform destroy删除。',date:'2026-03-08',cat:'founder'}
+];
+
+function buildFeed(cat){
+  cat=cat||'all';
+  const items=cat==='all'?feedItems:feedItems.filter(i=>i.cat===cat);
+  document.getElementById('feedGrid').innerHTML=items.map(it=>'<div class="fc"><span class="ft '+it.tag+'">'+it.tagLabel+'</span><div class="fti">'+it.title+'</div><div class="fde">'+it.desc+'</div><div class="fda">'+it.date+'</div></div>').join('');
+}
+function filterFeed(cat,el){
+  document.querySelectorAll('.feed-cat').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  buildFeed(cat);
+}
+
+// ============ INDEX ============
+let idxTab='all',sortBy='arr',searchQ='';
+function setIdxTab(v,el){idxTab=v;document.querySelectorAll('.idx-tab').forEach(b=>b.classList.remove('active'));el.classList.add('active');applyFilters()}
+function setSort(v,el){sortBy=v;document.querySelectorAll('.sb').forEach(b=>b.classList.remove('active'));el.classList.add('active');applyFilters()}
+function applyFilters(){
+  searchQ=document.getElementById('searchBox').value.toLowerCase();
+  let filtered=C.filter(c=>{
+    if(idxTab!=='all'&&c.chain!==idxTab)return false;
+    if(searchQ&&!c.name.toLowerCase().includes(searchQ)&&!c.desc.toLowerCase().includes(searchQ))return false;
+    return true;
+  });
+  filtered.sort((a,b)=>{
+    if(sortBy==='arr')return(b.arr||0)-(a.arr||0);
+    if(sortBy==='valuation')return(b.valuation||0)-(a.valuation||0);
+    if(sortBy==='efficiency')return(b.efficiency||0)-(a.efficiency||0);
+    if(sortBy==='growth'){const gA=a.arrHistory.length>=2?(a.arrHistory[a.arrHistory.length-1].v/(a.arrHistory[a.arrHistory.length-2].v||1)):0;const gB=b.arrHistory.length>=2?(b.arrHistory[b.arrHistory.length-1].v/(b.arrHistory[b.arrHistory.length-2].v||1)):0;return gB-gA;}
+    return 0;
+  });
+  renderCompanyGrid(filtered);
+}
+function cardHTML(c){
+  const bg=hashColor(c.name);const ini=c.name.charAt(0).toUpperCase();
+  return '<div class="cc" onclick="openModal(\''+c.id+'\')"><div class="cct"><div class="cav" style="background:'+bg+'">'+ini+'</div><div><div class="cn">'+c.name+'</div><div class="cde">'+c.desc+'</div></div></div><div class="ctags"><span class="ct ct-s">'+c.sector+'</span><span class="ct ct-c">'+c.chain+' '+(chainMeta[c.chain]?.label||'')+'</span><span class="ct ct-b">'+c.biz+' '+(bizMeta[c.biz]?.label||'')+'</span>'+(c.isChinese?'<span class="ct ct-cn">🇨🇳 中国</span>':'')+'</div><div class="cms"><div><div class="cmv">'+c.arrLabel+'</div><div class="cml">ARR</div></div><div><div class="cmv">'+c.valLabel+'</div><div class="cml">估值</div></div><div><div class="cmv">'+(c.team||'—')+'</div><div class="cml">团队</div></div><div><div class="cmv">'+c.effLabel+'</div><div class="cml">人效</div></div></div></div>';
+}
+function renderCompanyGrid(list){
+  const g=document.getElementById('companyGrid');
+  document.getElementById('companyCount').textContent='显示 '+list.length+' / '+C.length+' 家企业';
+  if(idxTab==='L3'){
+    const sectors={};list.forEach(c=>{if(!sectors[c.sector])sectors[c.sector]=[];sectors[c.sector].push(c);});
+    const sortedSectors=Object.keys(sectors).sort((a,b)=>{const arrA=sectors[a].reduce((s,c)=>s+(c.arr||0),0);const arrB=sectors[b].reduce((s,c)=>s+(c.arr||0),0);return arrB-arrA;});
+    let html='';
+    sortedSectors.forEach(s=>{
+      html+='<div class="sector-hdr">'+s+'<span class="sh-count">'+sectors[s].length+'家</span></div><div class="cgrid">'+sectors[s].map(cardHTML).join('')+'</div>';
+    });
+    g.innerHTML=html;
+  } else {
+    g.innerHTML='<div class="cgrid">'+list.map(cardHTML).join('')+'</div>';
+  }
+}
+
+// ============ MODAL ============
+let arrChart=null,valChart=null;
+function openModal(id){
+  const c=C.find(x=>x.id===id);if(!c)return;
+  const bg=hashColor(c.name);
+  let html='<div class="mhd"><div class="mav" style="background:'+bg+'">'+c.name.charAt(0)+'</div><div class="mhi"><h2>'+c.name+'</h2><div class="mdesc">'+c.desc+'</div><a class="murl" href="'+c.url+'" target="_blank">'+c.url+' ↗</a></div><button class="mcl" onclick="closeModal()">✕</button></div><div class="mbd">';
+  html+='<div class="msts"><div class="mst"><div class="msv num">'+c.arrLabel+'</div><div class="msl">ARR</div></div><div class="mst"><div class="msv num">'+c.valLabel+'</div><div class="msl">估值</div></div><div class="mst"><div class="msv num">'+(c.team||'—')+'</div><div class="msl">团队</div></div><div class="mst"><div class="msv num">'+c.effLabel+'</div><div class="msl">人效</div></div><div class="mst"><div class="msv num">'+c.founded+'</div><div class="msl">成立</div></div><div class="mst"><div class="msv num">'+flagEmoji(c.region)+'</div><div class="msl">'+c.loc+'</div></div></div>';
+  html+='<div class="mtags"><span class="ct ct-c">'+c.chain+' '+(chainMeta[c.chain]?.label||'')+'</span><span class="ct ct-b">'+c.biz+' '+(bizMeta[c.biz]?.label||'')+'</span><span class="ct ct-s">'+c.sector+'</span><span class="ct ct-r">GTM: '+c.gtm+'</span><span class="ct" style="background:rgba(99,102,241,.08);color:#6366f1">'+c.autonomy+'</span><span class="ct" style="background:rgba(16,185,129,.08);color:#10b981">'+c.orgType+'</span></div>';
+  // Enhanced: Products
+  if(c.products){
+    html+='<div class="msec"><h3>👥 用户数据</h3><div class="prod-grid">';
+    c.products.forEach(p=>{html+='<div class="prod-item"><div><div class="pi-name">'+p.name+'</div><div class="pi-users">'+p.users+'</div><div class="pi-type">'+p.type+'</div></div></div>';});
+    html+='</div></div>';
+  }
+  // Enhanced: Models
+  if(c.models){
+    html+='<div class="msec"><h3>🧠 模型/产品矩阵</h3><div class="mod-grid">';
+    c.models.forEach(m=>{html+='<div class="mod-item"><div class="mi-name">'+m.name+'</div><div class="mi-meta">'+m.date+'</div><div class="mi-type">'+m.type+'</div></div>';});
+    html+='</div></div>';
+  }
+  // Enhanced: Rankings
+  if(c.rankings){
+    html+='<div class="msec"><h3>📊 行业排名</h3><div class="rank-list">';
+    c.rankings.forEach(r=>{html+='<div class="rank-item"><span class="ri-bench">'+r.benchmark+'</span><span class="ri-rank">'+r.rank+'</span></div>';});
+    html+='</div></div>';
+  }
+  // Enhanced: Key Events
+  if(c.keyEvents){
+    html+='<div class="msec"><h3>📅 发展里程碑</h3><div class="tl-list">';
+    c.keyEvents.forEach(e=>{html+='<div class="tl-item">'+e+'</div>';});
+    html+='</div></div>';
+  }
+  // Enhanced: Revenue structure
+  if(c.revenue){
+    html+='<div class="msec"><h3>💰 收入结构</h3><div class="rev-split"><div class="rev-box"><div class="rb-label">C端收入</div><div class="rb-val">'+c.revenue['c端']+'</div></div><div class="rev-box"><div class="rb-label">B端收入</div><div class="rb-val">'+c.revenue['b端']+'</div></div><div class="rev-box"><div class="rb-label">趋势</div><div class="rb-val" style="font-size:13px">'+c.revenue['注']+'</div></div></div></div>';
+  }
+  // Charts
+  if(c.arrHistory.length>1)html+='<div class="msec"><h3>发展时间线 (ARR)</h3><div class="mchw"><canvas id="modalArrChart"></canvas></div></div>';
+  if(c.valHistory.length>1)html+='<div class="msec"><h3>估值变化</h3><div class="mchw"><canvas id="modalValChart"></canvas></div></div>';
+  // Highlights
+  html+='<div class="msec"><h3>亮点</h3><ul class="mhl">'+c.highlights.map(h=>'<li>'+h+'</li>').join('')+'</ul></div>';
+  html+='<div class="msec"><h3>创始人</h3><div class="mfo"><strong>'+c.founders+'</strong></div></div>';
+  html+='</div>';
+  document.getElementById('modalContent').innerHTML=html;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  if(arrChart){arrChart.destroy();arrChart=null}
+  if(valChart){valChart.destroy();valChart=null}
+  setTimeout(()=>{
+    if(c.arrHistory.length>1){const ctx=document.getElementById('modalArrChart');if(ctx)arrChart=new Chart(ctx,{type:'line',data:{labels:c.arrHistory.map(h=>h.d),datasets:[{label:'ARR ($M)',data:c.arrHistory.map(h=>h.v),borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.1)',fill:true,tension:.3,pointRadius:4,pointBackgroundColor:'#2563eb'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>'$'+v+'M'}},x:{grid:{display:false}}}}});}
+    if(c.valHistory.length>1){const ctx2=document.getElementById('modalValChart');if(ctx2)valChart=new Chart(ctx2,{type:'bar',data:{labels:c.valHistory.map(h=>h.d),datasets:[{label:'Valuation ($M)',data:c.valHistory.map(h=>h.v),backgroundColor:'rgba(124,58,237,.6)',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v>=1000?'$'+(v/1000).toFixed(0)+'B':'$'+v+'M'}},x:{grid:{display:false}}}}});}
+  },100);
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// ============ OPC ============
+function buildOPC(){
+  const opc=C.filter(c=>c.isOPC||((c.orgType==='精益'||c.orgType==='一人公司')&&c.team&&c.team<=40)).filter(c=>c.arr);
+  opc.sort((a,b)=>(b.efficiency||0)-(a.efficiency||0));
+  document.getElementById('opcGrid').innerHTML=opc.map(c=>'<div class="oc" onclick="openModal(\''+c.id+'\')"><div class="oct"><h4>'+c.name+'</h4><span class="oce">'+c.effLabel+'/人</span></div><p>'+c.desc+'</p><div class="ocm">👥 '+c.team+'人 · 💰 '+c.arrLabel+' ARR · '+flagEmoji(c.region)+' '+c.region+'</div></div>').join('');
+  const top=opc.filter(c=>c.efficiency).slice(0,12);
+  setTimeout(()=>{const ctx=document.getElementById('chartOpcEff');if(!ctx)return;new Chart(ctx,{type:'bar',data:{labels:top.map(c=>c.name),datasets:[{label:'Revenue/Employee ($)',data:top.map(c=>c.efficiency),backgroundColor:top.map((_,i)=>COLORS[i%COLORS.length]),borderRadius:6}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>v>=1000000?'$'+(v/1000000).toFixed(1)+'M':'$'+(v/1000).toFixed(0)+'K'}},y:{grid:{display:false}}}}});},500);
+}
+
+// ============ COMPARE ============
+function buildCompare(){
+  const us=C.filter(c=>c.country==='US');const cn=C.filter(c=>c.isChinese);
+  const usArr=us.reduce((s,c)=>s+(c.arr||0),0);const cnArr=cn.reduce((s,c)=>s+(c.arr||0),0);
+  const usVal=us.filter(c=>c.valuation).reduce((s,c)=>s+c.valuation,0);const cnVal=cn.filter(c=>c.valuation).reduce((s,c)=>s+c.valuation,0);
+  document.getElementById('compareCols').innerHTML='<div class="ccard us"><h3>🇺🇸 美国</h3><div class="cstats"><div><div class="csv">'+us.length+'</div><div class="csl">企业数</div></div><div><div class="csv">$'+(usArr>=1000?(usArr/1000).toFixed(1)+'B':usArr+'M')+'</div><div class="csl">合计ARR</div></div><div><div class="csv">$'+(usVal>=1000?(usVal/1000).toFixed(0)+'B':usVal+'M')+'</div><div class="csl">合计估值</div></div><div><div class="csv">'+(us.filter(c=>c.valuation&&c.valuation>=1000).length)+'</div><div class="csl">独角兽</div></div></div></div><div class="ccard cn"><h3>🇨🇳 中国</h3><div class="cstats"><div><div class="csv">'+cn.length+'</div><div class="csl">企业数</div></div><div><div class="csv">$'+(cnArr>=1000?(cnArr/1000).toFixed(1)+'B':cnArr+'M')+'</div><div class="csl">合计ARR</div></div><div><div class="csv">$'+(cnVal>=1000?(cnVal/1000).toFixed(0)+'B':cnVal+'M')+'</div><div class="csl">合计估值</div></div><div><div class="csv">'+(cn.filter(c=>c.valuation&&c.valuation>=1000).length)+'</div><div class="csl">独角兽</div></div></div></div>';
+  document.getElementById('cnGrid').innerHTML=cn.map(c=>{const bg=hashColor(c.name);return '<div class="cni" onclick="openModal(\''+c.id+'\')"><div class="cnia" style="background:'+bg+'">'+c.name.charAt(0)+'</div><div class="cnii"><h4>'+c.name+'</h4><p>'+c.desc+' · '+c.arrLabel+'</p></div></div>'}).join('');
+  const sectors=[...new Set(C.map(c=>c.sector))].filter(s=>(us.filter(c=>c.sector===s).length+cn.filter(c=>c.sector===s).length)>=2).slice(0,10);
+  setTimeout(()=>{const ctx=document.getElementById('chartCompare');if(!ctx)return;new Chart(ctx,{type:'bar',data:{labels:sectors,datasets:[{label:'🇺🇸 美国',data:sectors.map(s=>us.filter(c=>c.sector===s).length),backgroundColor:'rgba(37,99,235,.7)',borderRadius:4},{label:'🇨🇳 中国',data:sectors.map(s=>cn.filter(c=>c.sector===s).length),backgroundColor:'rgba(239,68,68,.7)',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}},x:{grid:{display:false}}}}});},600);
+}
+
+// ============ INSIGHTS ============
+function buildInsights(){
+  setTimeout(()=>{
+    const chainData={L1:{arr:0},L2:{arr:0},L3:{arr:0}};C.forEach(c=>{if(c.arr)chainData[c.chain].arr+=c.arr});
+    new Chart(document.getElementById('chartChainRev'),{type:'bar',data:{labels:['L1 模型层','L2 基础设施层','L3 应用层'],datasets:[{label:'合计ARR ($M)',data:[chainData.L1.arr,chainData.L2.arr,chainData.L3.arr],backgroundColor:['rgba(124,58,237,.7)','rgba(37,99,235,.7)','rgba(16,185,129,.7)'],borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v>=1000?'$'+(v/1000).toFixed(0)+'B':'$'+v+'M'}},x:{grid:{display:false}}}}});
+    const bizData={M1:{eff:[],arr:[]},M2:{eff:[],arr:[]},M3:{eff:[],arr:[]},M4:{eff:[],arr:[]}};C.forEach(c=>{if(c.efficiency)bizData[c.biz].eff.push(c.efficiency);if(c.arr)bizData[c.biz].arr.push(c.arr)});
+    const avg=arr=>arr.length?Math.round(arr.reduce((a,b)=>a+b,0)/arr.length):0;
+    new Chart(document.getElementById('chartBizEff'),{type:'bar',data:{labels:['M1 平台型','M2 垂直型','M3 工作流型','M4 精益型'],datasets:[{label:'平均ARR ($M)',data:['M1','M2','M3','M4'].map(m=>avg(bizData[m].arr)),backgroundColor:['rgba(37,99,235,.7)','rgba(245,158,11,.7)','rgba(236,72,153,.7)','rgba(16,185,129,.7)'],borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true},x:{grid:{display:false}}}}});
+    const sectorArr={};C.forEach(c=>{if(c.arr)sectorArr[c.sector]=(sectorArr[c.sector]||0)+c.arr});
+    const sorted=Object.entries(sectorArr).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    new Chart(document.getElementById('chartSectorFund'),{type:'bar',data:{labels:sorted.map(s=>s[0]),datasets:[{label:'合计ARR ($M)',data:sorted.map(s=>s[1]),backgroundColor:sorted.map((_,i)=>COLORS[i%COLORS.length]+'B3'),borderRadius:6}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>v>=1000?'$'+(v/1000).toFixed(0)+'B':'$'+v+'M'}},y:{grid:{display:false}}}}});
+    const gtmCnt={};C.forEach(c=>{gtmCnt[c.gtm]=(gtmCnt[c.gtm]||0)+1});
+    new Chart(document.getElementById('chartGTM'),{type:'doughnut',data:{labels:Object.keys(gtmCnt).map(g=>g==='PLG'?'PLG 产品驱动':g==='SLG'?'SLG 销售驱动':g==='MLG'?'MLG 营销驱动':'CLG 社区驱动'),datasets:[{data:Object.values(gtmCnt),backgroundColor:['#2563eb','#7c3aed','#f59e0b','#10b981'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{padding:16,usePointStyle:true}}}}});
+  },400);
+}
+
+// ============ NAV ============
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>10);
+  const sections=document.querySelectorAll('section[id]');let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100)current=s.id});
+  document.querySelectorAll('.nav-links a').forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current)});
+});
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ============ INIT ============
+// Tab counts
+document.getElementById('tcAll').textContent=C.length;
+document.getElementById('tcL1').textContent=C.filter(c=>c.chain==='L1').length;
+document.getElementById('tcL2').textContent=C.filter(c=>c.chain==='L2').length;
+document.getElementById('tcL3').textContent=C.filter(c=>c.chain==='L3').length;
+// Build
+initTrendChart('count');
+buildFeed('all');
+applyFilters();
+buildOPC();
+buildCompare();
+buildInsights();
+</script>
+</body>
+</html>
